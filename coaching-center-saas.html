@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- BUILD: 20260307-161841 -->
+<title>FARIS INSTITUTE OF EDUCATIONAL LEARNING &amp; DEVELOPMENT</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --primary:#6C63FF;--primary-dark:#4C46B6;--primary-light:#A09CF7;
+  --accent:#FF6584;--accent2:#43D9AD;--gold:#FFD166;
+  --bg-dark:#0F0F1A;--bg-card:#16162A;--bg-card2:#1E1E36;
+  --sidebar-w:260px;--sidebar-collapsed:72px;
+  --text-primary:#F0F0FF;--text-secondary:#8A8AB0;
+  --border:rgba(108,99,255,0.15);--glass:rgba(22,22,42,0.85);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);--radius:16px;
+  --transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-dark);color:var(--text-primary);overflow-x:hidden;}
+h1,h2,h3,h4,.brand{font-family:'Syne',sans-serif;}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0a0a18,#0f0f2e 50%,#0a0a18);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.8s,visibility 0.8s;}
+#splash.hide{opacity:0;visibility:hidden;}
+.splash-logo{display:flex;align-items:center;gap:16px;animation:splashIn 1s ease forwards;}
+.splash-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 60px rgba(108,99,255,0.6);}
+.splash-title{font-size:28px;font-weight:800;background:linear-gradient(90deg,#fff,var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;}
+.splash-sub{color:var(--text-secondary);margin-top:16px;font-size:13px;letter-spacing:4px;text-transform:uppercase;animation:fadeUp 1s 0.5s ease both;}
+.splash-dots{display:flex;gap:8px;margin-top:32px;}
+.splash-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:bounce 1.2s ease-in-out infinite;}
+.splash-dot:nth-child(2){animation-delay:0.2s;background:var(--accent);}
+.splash-dot:nth-child(3){animation-delay:0.4s;background:var(--accent2);}
+
+/* LOADING */
+#loading{position:fixed;inset:0;background:var(--bg-dark);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9998;transition:opacity 0.6s;}
+#loading.show{display:flex;}
+#loading.hide{opacity:0;}
+.loader-ring{width:72px;height:72px;border:3px solid var(--border);border-top:3px solid var(--primary);border-right:3px solid var(--accent);border-radius:50%;animation:spin 1s linear infinite;}
+.loader-text{margin-top:20px;color:var(--text-secondary);font-size:14px;letter-spacing:2px;}
+
+/* LOGIN */
+#login-page{position:fixed;inset:0;background:var(--bg-dark);display:none;align-items:center;justify-content:center;z-index:9997;overflow:hidden;}
+#login-page.show{display:flex;}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(108,99,255,0.15),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(255,101,132,0.1),transparent 50%);}
+.login-orb{position:absolute;border-radius:50%;filter:blur(80px);}
+.login-orb-1{width:400px;height:400px;background:rgba(108,99,255,0.12);top:-100px;left:-100px;}
+.login-orb-2{width:300px;height:300px;background:rgba(255,101,132,0.08);bottom:-50px;right:-50px;}
+.login-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:24px;padding:44px;width:440px;max-width:95vw;box-shadow:var(--shadow);position:relative;animation:fadeUp 0.6s ease both;}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.login-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.login-logo-text{font-size:22px;font-weight:800;background:linear-gradient(90deg,#fff,var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.login-title{font-size:26px;font-weight:700;margin-bottom:6px;}
+.login-subtitle{color:var(--text-secondary);font-size:13px;margin-bottom:24px;}
+/* role tabs removed */
+.form-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:8px;display:block;}
+.form-control-custom{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:var(--transition);}
+.form-control-custom:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(108,99,255,0.15);}
+.form-control-custom::placeholder{color:var(--text-secondary);}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:10px;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:var(--transition);margin-top:20px;letter-spacing:0.5px;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,0.5);}
+.demo-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;transition:background 0.2s;margin-bottom:8px;}
+.demo-card:hover{background:rgba(108,99,255,0.18)!important;}
+.demo-icon{width:36px;height:36px;min-width:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+
+/* APP */
+#app{display:none;min-height:100vh;}
+#app.show{display:flex;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:width 0.35s cubic-bezier(0.4,0,0.2,1);position:fixed;left:0;top:0;z-index:100;overflow:hidden;}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+.sidebar-header{padding:20px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);min-height:72px;}
+.sidebar-logo-icon{width:40px;height:40px;min-width:40px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.sidebar-logo-text{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;transition:var(--transition);background:linear-gradient(90deg,#fff,var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sidebar.collapsed .sidebar-logo-text{opacity:0;width:0;}
+.sidebar-toggle{margin-left:auto;width:28px;height:28px;min-width:28px;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);}
+.sidebar-toggle:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.sidebar-user{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;overflow:hidden;}
+.user-avatar{width:40px;height:40px;min-width:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+.user-info{overflow:hidden;transition:var(--transition);}
+.sidebar.collapsed .user-info{opacity:0;width:0;}
+.user-name{font-size:13px;font-weight:600;white-space:nowrap;}
+.user-role{font-size:11px;color:var(--text-secondary);white-space:nowrap;}
+.sidebar-nav{flex:1;padding:12px 8px;overflow-y:auto;}
+.nav-section{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--text-secondary);text-transform:uppercase;padding:12px 8px 4px;white-space:nowrap;overflow:hidden;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:var(--transition);color:var(--text-secondary);position:relative;margin-bottom:2px;}
+.nav-item:hover{background:rgba(108,99,255,0.08);color:var(--text-primary);}
+.nav-item.active{background:rgba(108,99,255,0.15);color:var(--primary-light);}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:var(--primary);border-radius:0 4px 4px 0;}
+.nav-icon{width:20px;min-width:20px;text-align:center;font-size:15px;}
+.nav-label{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;transition:var(--transition);}
+.sidebar.collapsed .nav-label,.sidebar.collapsed .nav-section{opacity:0;width:0;}
+.nav-badge{font-size:10px;font-weight:700;background:var(--accent);color:#fff;border-radius:20px;padding:1px 7px;margin-left:auto;}
+.sidebar-footer{padding:12px;border-top:1px solid var(--border);}
+.btn-logout{width:100%;padding:10px 12px;background:rgba(255,101,132,0.08);border:1px solid rgba(255,101,132,0.2);border-radius:10px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:var(--transition);}
+.btn-logout:hover{background:rgba(255,101,132,0.15);}
+.sidebar.collapsed .btn-logout span{display:none;}
+
+/* MAIN */
+.main-content{margin-left:var(--sidebar-w);flex:1;min-height:100vh;transition:margin-left 0.35s cubic-bezier(0.4,0,0.2,1);}
+.main-content.collapsed{margin-left:var(--sidebar-collapsed);}
+.topbar{height:72px;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+.topbar-search{flex:1;max-width:320px;display:flex;align-items:center;gap:8px;background:var(--bg-dark);border:1px solid var(--border);border-radius:10px;padding:8px 14px;margin-left:16px;}
+.topbar-search input{background:none;border:none;outline:none;color:var(--text-primary);font-size:13px;width:100%;}
+.topbar-search i{color:var(--text-secondary);font-size:13px;}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.topbar-btn{width:38px;height:38px;border-radius:10px;background:var(--bg-card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);position:relative;}
+.topbar-btn:hover{border-color:var(--primary);color:var(--primary-light);}
+.topbar-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--accent);font-size:9px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;}
+.topbar-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;cursor:pointer;}
+
+/* PAGES */
+.page-content{display:none;padding:28px;animation:fadeUp 0.4s ease;}
+.page-content.active{display:block;}
+
+/* CARDS */
+.card-custom{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.card-header-custom{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-title-custom{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.card-body-custom{padding:20px;}
+
+/* STAT CARDS */
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:var(--transition);}
+.stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(var(--card-color-rgb,108,99,255),0.04),transparent);pointer-events:none;}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.3);}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin-bottom:16px;}
+.stat-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1;}
+.stat-label{font-size:12px;color:var(--text-secondary);margin-top:6px;font-weight:500;}
+.stat-change{font-size:11px;margin-top:8px;display:flex;align-items:center;gap:4px;}
+.stat-change.up{color:var(--accent2);}
+.stat-change.down{color:var(--accent);}
+
+/* TABLE */
+.table-custom{width:100%;border-collapse:collapse;}
+.table-custom th{background:var(--bg-card2);color:var(--text-secondary);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.table-custom td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle;}
+.table-custom tr:last-child td{border-bottom:none;}
+.table-custom tr:hover td{background:rgba(108,99,255,0.04);}
+
+/* BADGES */
+.badge-custom{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-success{background:rgba(67,217,173,0.12);color:var(--accent2);border:1px solid rgba(67,217,173,0.25);}
+.badge-danger{background:rgba(255,101,132,0.12);color:var(--accent);border:1px solid rgba(255,101,132,0.25);}
+.badge-primary{background:rgba(108,99,255,0.12);color:var(--primary-light);border:1px solid rgba(108,99,255,0.25);}
+.badge-warning{background:rgba(255,209,102,0.12);color:var(--gold);border:1px solid rgba(255,209,102,0.25);}
+
+/* BUTTONS */
+.btn-primary-custom{padding:9px 18px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:9px;color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);}
+.btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(108,99,255,0.4);}
+.btn-secondary-custom{padding:9px 18px;background:var(--bg-card2);border:1px solid var(--border);border-radius:9px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);}
+.btn-secondary-custom:hover{border-color:var(--primary);color:var(--primary-light);}
+.btn-danger-custom{padding:6px 12px;background:rgba(255,101,132,0.1);border:1px solid rgba(255,101,132,0.25);border-radius:8px;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:var(--transition);}
+.btn-danger-custom:hover{background:rgba(255,101,132,0.2);}
+.btn-sm-custom{padding:5px 12px;font-size:12px;}
+.btn-whatsapp{padding:10px 18px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.25);border-radius:9px;color:#25D366;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:var(--transition);}
+.btn-whatsapp:hover{background:rgba(37,211,102,0.2);}
+.w-100{width:100%;}
+
+/* FORMS */
+.form-group{margin-bottom:14px;}
+.label-custom{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:7px;}
+.input-custom{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:9px;padding:10px 14px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:var(--transition);}
+.input-custom:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(108,99,255,0.12);}
+select.input-custom option{background:var(--bg-card2);color:var(--text-primary);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:28px;width:480px;max-width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:fadeUp 0.3s ease;}
+.modal-close{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:8px;background:var(--bg-card2);border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px;}
+.modal-subtitle{color:var(--text-secondary);font-size:13px;margin-bottom:20px;}
+
+/* QUIZ */
+.quiz-question-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;}
+.quiz-option{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:10px;border:1.5px solid var(--border);margin-bottom:8px;cursor:pointer;transition:all 0.2s;background:var(--bg-card2);}
+.quiz-option:hover{border-color:rgba(108,99,255,0.4);background:rgba(108,99,255,0.06);}
+.quiz-timer{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;}
+.quiz-timer.warning{background:linear-gradient(135deg,#FF6584,#ff3d63);animation:pulse 0.5s ease-in-out infinite;}
+
+/* NOTIFICATIONS */
+.notif-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.2s;}
+.notif-item:hover{background:rgba(108,99,255,0.05);}
+.notif-item:last-child{border-bottom:none;}
+.notif-unread{background:rgba(108,99,255,0.04);}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0;margin-top:4px;}
+.notif-read .notif-dot{opacity:0;}
+
+/* PROFILE */
+.profile-cover{height:100px;background:linear-gradient(135deg,var(--primary),var(--accent),var(--accent2));position:relative;}
+.profile-avatar-large{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-top:-36px;margin-left:24px;border:3px solid var(--bg-card);position:relative;}
+
+/* TABS */
+.custom-tab-btn{padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:var(--transition);}
+.custom-tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.tab-content-custom{display:none;}
+.tab-content-custom.active{display:block;}
+
+/* PROGRESS */
+.progress-bar-custom{height:6px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:10px;transition:width 0.6s ease;}
+
+/* GRADE */
+.grade-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;font-family:'Syne',sans-serif;margin:0 auto;}
+.grade-A{background:rgba(67,217,173,0.15);border:2px solid rgba(67,217,173,0.4);color:var(--accent2);}
+.grade-B{background:rgba(108,99,255,0.15);border:2px solid rgba(108,99,255,0.4);color:var(--primary-light);}
+.grade-C{background:rgba(255,209,102,0.15);border:2px solid rgba(255,209,102,0.4);color:var(--gold);}
+
+/* MARKSHEET */
+.marksheet{background:var(--bg-card2);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.marksheet-header{background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(255,101,132,0.08));padding:24px;text-align:center;border-bottom:1px solid var(--border);}
+
+/* MISC */
+.json-textarea{width:100%;min-height:180px;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--accent2);font-family:monospace;font-size:12px;outline:none;resize:vertical;}
+.chart-container{min-height:160px;}
+#student-courses .card-custom{border:1px solid var(--border);}
+.mb-2{margin-bottom:8px!important;}.mb-3{margin-bottom:12px!important;}.mb-4{margin-bottom:16px!important;}.mt-2{margin-top:8px!important;}.mt-3{margin-top:12px!important;}.mt-4{margin-top:16px!important;}.flex-fill{flex:1;}.flex-1{flex:1;}
+.me-1{margin-right:4px!important;}.me-2{margin-right:8px!important;}
+
+/* ANIMATIONS */
+@keyframes splashIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(108,99,255,0.5)}50%{box-shadow:0 0 80px rgba(108,99,255,0.8)}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">
+    <div class="splash-icon">&#127891;</div>
+    <div>
+      <div class="splash-title">FARIS INSTITUTE<br><span style="font-size:13px;font-weight:600;letter-spacing:2px;opacity:0.8">OF EDUCATIONAL LEARNING &amp; DEVELOPMENT</span></div>
+    </div>
+  </div>
+  <div class="splash-sub">Coaching Center Management Platform</div>
+  <div class="splash-dots">
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Preparing your dashboard...</div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+  <div class="login-bg"></div>
+  <div class="login-orb login-orb-1"></div>
+  <div class="login-orb login-orb-2"></div>
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 16px;box-shadow:0 10px 30px rgba(108,99,255,0.45);">&#127891;</div>
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(90deg,#fff,var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">FARIS INSTITUTE</div>
+      <div style="font-size:10px;letter-spacing:2.5px;color:var(--text-secondary);margin-top:4px;text-transform:uppercase;">Educational Learning &amp; Development</div>
+    </div>
+
+    <div style="font-size:24px;font-weight:700;margin-bottom:6px;">Welcome Back &#128075;</div>
+    <div style="color:var(--text-secondary);font-size:13px;margin-bottom:28px;">Sign in to continue to your account</div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="login-email" class="form-control-custom" placeholder="your@email.com" autocomplete="email">
+    </div>
+    <div class="form-group" style="margin-bottom:20px;">
+      <label class="form-label">Password</label>
+      <div style="position:relative;">
+        <input type="password" id="login-password" class="form-control-custom" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" style="padding-right:46px;">
+        <div onclick="togglePwdVis()" id="pwd-eye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--text-secondary);font-size:14px;"><i class="fas fa-eye"></i></div>
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="doLogin()">
+      <i class="fas fa-sign-in-alt me-2"></i>Sign In
+    </button>
+
+    <div id="login-error" style="display:none;margin-top:14px;padding:11px 14px;background:rgba(255,101,132,0.12);border:1px solid rgba(255,101,132,0.35);border-radius:9px;font-size:13px;color:#FF6584;text-align:center;"></div>
+
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon">&#127891;</div>
+      <div class="sidebar-logo-text">FARIS</div>
+      <div class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sb-avatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sb-name">Admin User</div>
+        <div class="user-role" id="sb-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <div style="padding:8px 4px 10px;border-top:1px solid var(--border);margin-bottom:6px;display:flex;align-items:center;gap:8px;overflow:hidden;" id="sb-user-footer">
+        <div class="user-avatar" id="sb-avatar-footer" style="width:34px;height:34px;min-width:34px;font-size:13px;">A</div>
+        <div style="overflow:hidden;flex:1;" class="nav-label">
+          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sb-name-footer">Admin</div>
+          <div style="font-size:10px;color:var(--text-secondary);white-space:nowrap;" id="sb-role-footer">Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i><span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="main-content" id="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search students, courses...">
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-btn" onclick="showPage('notifications')">
+          <i class="fas fa-bell"></i>
+        </div>
+        <div class="topbar-btn" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </div>
+        <div class="topbar-avatar" id="topbar-avatar" onclick="showPage('profile')">A</div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: DASHBOARD ═══ -->
+    <div class="page-content active" id="page-dashboard">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:24px;font-weight:700">Good day! &#128075;</h2>
+        <p style="color:var(--text-secondary);font-size:14px;margin-top:4px">Here's what's happening at FARIS INSTITUTE today.</p>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card" style="--card-color:#6C63FF">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#A09CF7)"><i class="fas fa-users"></i></div>
+            <div class="stat-value" id="stat-total-students">0</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card" style="--card-color:#FF6584">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FF6584,#ff3d63)"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="stat-value" id="stat-total-teachers">0</div>
+            <div class="stat-label">Active Teachers</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card" style="--card-color:#43D9AD">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#43D9AD,#1fa880)"><i class="fas fa-rupee-sign"></i></div>
+            <div class="stat-value" id="stat-fees-collected">Rs.0</div>
+            <div class="stat-label">Fees Collected</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card" style="--card-color:#FFD166">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FFD166,#e6a800)"><i class="fas fa-book-open"></i></div>
+            <div class="stat-value" id="stat-total-courses">0</div>
+            <div class="stat-label">Active Courses</div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div class="card-title-custom">Monthly Enrollment Overview</div>
+              <span class="badge-custom badge-primary">2025</span>
+            </div>
+            <div class="card-body-custom">
+              <div class="chart-container" id="enrollment-chart"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card-custom" style="height:100%">
+            <div class="card-header-custom"><div class="card-title-custom">Quick Actions</div></div>
+            <div class="card-body-custom">
+              <button class="btn-primary-custom w-100 mb-2" onclick="openModal('add-student-modal')"><i class="fas fa-user-plus me-2"></i>Add Student</button>
+              <button class="btn-secondary-custom w-100 mb-2" onclick="showPage('quiz')"><i class="fas fa-question-circle me-2"></i>Create Quiz</button>
+              <button class="btn-secondary-custom w-100 mb-2" onclick="showPage('fees')"><i class="fas fa-file-invoice-dollar me-2"></i>Manage Fees</button>
+              <button class="btn-whatsapp w-100" onclick="openWhatsApp('General update from FARIS INSTITUTE!')"><i class="fab fa-whatsapp"></i>Broadcast via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div class="card-title-custom">Recent Students</div>
+              <button class="btn-primary-custom btn-sm-custom" onclick="showPage('students')">View All</button>
+            </div>
+            <div class="card-body-custom" style="padding:0">
+              <table class="table-custom">
+                <thead><tr><th>Student</th><th>Course</th><th>Fees</th><th>Grade</th><th>Actions</th></tr></thead>
+                <tbody id="recent-students-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: STUDENTS ═══ -->
+    <div class="page-content" id="page-students">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <h2 style="font-size:22px;font-weight:700">Student Management</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">Manage all enrolled students</p>
+        </div>
+        <button class="btn-primary-custom" onclick="openModal('add-student-modal')"><i class="fas fa-plus me-2"></i>Add Student</button>
+      </div>
+      <div class="card-custom">
+        <div class="card-body-custom" style="padding:0">
+          <table class="table-custom">
+            <thead><tr><th>Student</th><th>Email</th><th>Course</th><th>Fee Status</th><th>Grade</th><th>Actions</th></tr></thead>
+            <tbody id="all-students-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: FEES ═══ -->
+    <div class="page-content" id="page-fees">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="font-size:22px;font-weight:700">Fees Management</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">Track monthly fees per student — all 12 months</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <select id="fees-year-select" class="input-custom" style="width:110px;padding:8px 12px" onchange="renderFeesTable()">
+            <option value="2024">2024</option>
+            <option value="2025" selected>2025</option>
+            <option value="2026">2026</option>
+          </select>
+          <select id="fees-view-mode" class="input-custom" style="width:150px;padding:8px 12px" onchange="renderFeesTable()">
+            <option value="monthly">Monthly Grid</option>
+            <option value="single">Single Month</option>
+          </select>
+          <select id="fees-month-select" class="input-custom" style="width:130px;padding:8px 12px;display:none" onchange="renderFeesTable()">
+            <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+            <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+            <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+            <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+          </select>
+        </div>
+      </div>
+      <!-- stats row -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="stat-card" style="--card-color:#43D9AD">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#43D9AD,#1fa880)"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-value" id="fees-paid-amount">Rs.0</div>
+            <div class="stat-label">Total Collected</div>
+            <div class="stat-change up" id="fees-paid-months-label"><i class="fas fa-calendar-check me-1"></i><span id="fees-paid-months">0</span> months paid</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card" style="--card-color:#FF6584">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FF6584,#ff3d63)"><i class="fas fa-clock"></i></div>
+            <div class="stat-value" id="fees-pending-amount">Rs.0</div>
+            <div class="stat-label">Total Pending</div>
+            <div class="stat-change down" id="fees-pending-months-label"><i class="fas fa-calendar-times me-1"></i><span id="fees-pending-months">0</span> months unpaid</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card" style="--card-color:#6C63FF">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#A09CF7)"><i class="fas fa-users"></i></div>
+            <div class="stat-value" id="fees-stat-total-students">0</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card" style="--card-color:#FFD166">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FFD166,#e6a800)"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-value" id="fees-fully-paid">0</div>
+            <div class="stat-label">Fully Paid (All 12 Months)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- monthly grid legend -->
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap" id="fees-legend">
+        <span style="font-size:12px;color:var(--text-secondary)">Legend:</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:12px"><span style="width:14px;height:14px;border-radius:4px;background:rgba(67,217,173,0.25);border:1px solid rgba(67,217,173,0.5);display:inline-block"></span>Paid</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:12px"><span style="width:14px;height:14px;border-radius:4px;background:rgba(255,101,132,0.15);border:1px solid rgba(255,101,132,0.4);display:inline-block"></span>Unpaid</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:12px"><span style="width:14px;height:14px;border-radius:4px;background:rgba(255,209,102,0.15);border:1px solid rgba(255,209,102,0.4);display:inline-block"></span>Waived</span>
+        <span style="font-size:12px;color:var(--text-secondary);margin-left:auto" id="fees-grid-tip">Click any month cell to toggle status</span>
+      </div>
+
+      <!-- main fees table -->
+      <div class="card-custom" style="overflow-x:auto">
+        <div id="fees-table-wrapper"></div>
+      </div>
+    </div>
+
+    <!-- Monthly Fee Detail Modal -->
+    <div class="modal-overlay" id="month-fee-modal">
+      <div class="modal-box" style="width:380px">
+        <button class="modal-close" onclick="closeModal('month-fee-modal')"><i class="fas fa-times"></i></button>
+        <div class="modal-title" id="mfm-title">Fee Detail</div>
+        <div class="modal-subtitle" id="mfm-sub">Set status and note for this month</div>
+        <div class="form-group mt-3">
+          <div class="label-custom">Status</div>
+          <select id="mfm-status" class="input-custom">
+            <option value="Unpaid">Unpaid</option>
+            <option value="Paid">Paid</option>
+            <option value="Waived">Waived</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="label-custom">Note (optional)</div>
+          <input type="text" id="mfm-note" class="input-custom" placeholder="e.g. Paid via bank transfer">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn-primary-custom" style="flex:1" onclick="saveMFM()"><i class="fas fa-save me-2"></i>Save</button>
+          <button class="btn-secondary-custom" onclick="closeModal('month-fee-modal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: QUIZ ═══ -->
+    <div class="page-content" id="page-quiz">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <h2 style="font-size:22px;font-weight:700" id="quiz-page-title">Quiz Builder</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin-top:2px" id="quiz-page-sub">Create and manage quizzes for all subjects</p>
+        </div>
+        <button class="btn-primary-custom" onclick="openModal('add-question-modal')" id="add-q-btn"><i class="fas fa-plus me-2"></i>Add Question</button>
+      </div>
+      <div class="row g-3 mb-4" id="quiz-subject-row">
+        <div class="col-md-4"><button class="btn-secondary-custom w-100" onclick="setSubject('MS Word')" style="padding:14px">&#128221; MS Word</button></div>
+        <div class="col-md-4"><button class="btn-secondary-custom w-100" onclick="setSubject('MS Excel')" style="padding:14px">&#128202; MS Excel</button></div>
+        <div class="col-md-4"><button class="btn-secondary-custom w-100" onclick="setSubject('PowerPoint')" style="padding:14px">&#128209; PowerPoint</button></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-7" id="quiz-builder-col">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div class="card-title-custom" id="quiz-builder-title">Questions &mdash; MS Word</div>
+              <div style="display:flex;gap:8px">
+                <button class="custom-tab-btn active" onclick="switchQuizTab('manual',this)">Manual</button>
+                <button class="custom-tab-btn" onclick="switchQuizTab('json',this)">JSON Import</button>
+              </div>
+            </div>
+            <div class="card-body-custom">
+              <div class="tab-content-custom active" id="quiz-tab-manual">
+                <div id="questions-list"></div>
+                <div id="no-questions" style="text-align:center;padding:40px;color:var(--text-secondary)">
+                  <i class="fas fa-question-circle" style="font-size:32px;margin-bottom:12px;opacity:0.3;display:block"></i>
+                  No questions yet. Click "Add Question" to get started.
+                </div>
+              </div>
+              <div class="tab-content-custom" id="quiz-tab-json">
+                <div class="form-group">
+                  <div class="label-custom">Paste JSON</div>
+                  <textarea class="json-textarea" id="json-input" placeholder='[&#10;  {"question":"What is MS Word?","options":["Word Processor","Game","OS","Browser"],"answer":"Word Processor"}&#10;]'></textarea>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:12px">
+                  <button class="btn-primary-custom" onclick="parseJSON()"><i class="fas fa-magic me-2"></i>Import</button>
+                  <button class="btn-secondary-custom" onclick="loadSampleJSON()">Load Sample</button>
+                </div>
+                <div id="json-preview" style="margin-top:16px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5" id="quiz-take-col">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">Start Quiz</div></div>
+            <div class="card-body-custom">
+              <div id="student-quiz-list" style="display:none"></div>
+              <div id="admin-quiz-controls">
+                <div class="form-group">
+                  <div class="label-custom">Subject</div>
+                  <select class="input-custom" id="quiz-subject-select">
+                    <option>MS Word</option><option>MS Excel</option><option>PowerPoint</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <div class="label-custom">Seconds per Question</div>
+                  <input type="number" class="input-custom" value="30" id="quiz-timer-select">
+                </div>
+                <button class="btn-primary-custom w-100" onclick="startQuiz()"><i class="fas fa-play me-2"></i>Begin Quiz</button>
+              </div>
+              <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+                <div class="card-title-custom mb-3">Attempt History</div>
+                <div id="attempt-history"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: QUIZ ACTIVE ═══ -->
+    <div class="page-content" id="page-quiz-active">
+      <div class="row justify-content-center">
+        <div class="col-xl-8">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div>
+                <div class="card-title-custom" id="active-quiz-subject">MS Word Quiz</div>
+                <div id="active-quiz-progress" style="font-size:12px;color:var(--text-secondary);margin-top:2px">Question 1 of 5</div>
+              </div>
+              <div class="quiz-timer" id="quiz-timer-display">30</div>
+            </div>
+            <div class="card-body-custom">
+              <div class="progress-bar-custom mb-4">
+                <div class="progress-fill" id="quiz-progress-bar" style="width:0%"></div>
+              </div>
+              <div id="quiz-question-text" style="font-size:18px;font-weight:600;margin-bottom:24px;line-height:1.5"></div>
+              <div id="quiz-options"></div>
+              <button class="btn-primary-custom mt-4" id="quiz-next-btn" onclick="nextQuestion()" style="display:none">Next Question &#8594;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: RESULTS ═══ -->
+    <div class="page-content" id="page-results">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:22px;font-weight:700">Results &amp; Marksheets</h2>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">View and export student performance records</p>
+      </div>
+      <div class="row g-3" id="results-grid"></div>
+    </div>
+
+    <!-- ═══ PAGE: NOTIFICATIONS ═══ -->
+    <div class="page-content" id="page-notifications">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:22px;font-weight:700">Notifications</h2>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">Stay updated with latest activity</p>
+      </div>
+      <div class="card-custom">
+        <div class="card-header-custom">
+          <div class="card-title-custom">All Notifications</div>
+          <button class="btn-secondary-custom btn-sm-custom" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div class="card-body-custom" id="notifications-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: MANAGE ACCOUNTS ═══ -->
+    <div class="page-content" id="page-manage-users">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <h2 style="font-size:22px;font-weight:700">Manage Accounts</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">Create and manage teacher &amp; student accounts</p>
+        </div>
+        <button class="btn-primary-custom" onclick="openModal('create-account-modal')"><i class="fas fa-user-plus me-2"></i>Create Account</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-6">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div class="card-title-custom">Teachers <span class="badge-custom badge-primary ms-2" id="teacher-count-badge">0</span></div>
+            </div>
+            <div class="card-body-custom" style="padding:0">
+              <table class="table-custom">
+                <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="teachers-list-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div class="card-title-custom">Students <span class="badge-custom badge-success ms-2" id="student-count-badge">0</span></div>
+            </div>
+            <div class="card-body-custom" style="padding:0">
+              <table class="table-custom">
+                <thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Action</th></tr></thead>
+                <tbody id="students-list-table2"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: ANALYTICS ═══ -->
+    <div class="page-content" id="page-analytics">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:22px;font-weight:700">Analytics Dashboard</h2>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">Comprehensive insights into your coaching center</p>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="stat-card" style="--card-color:#6C63FF"><div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#A09CF7)"><i class="fas fa-graduation-cap"></i></div><div class="stat-value" id="ana-pass-rate">0%</div><div class="stat-label">Pass Rate</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="--card-color:#43D9AD"><div class="stat-icon" style="background:linear-gradient(135deg,#43D9AD,#1fa880)"><i class="fas fa-chart-line"></i></div><div class="stat-value" id="ana-fee-rate">0%</div><div class="stat-label">Fee Collection Rate</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="--card-color:#FFD166"><div class="stat-icon" style="background:linear-gradient(135deg,#FFD166,#e6a800)"><i class="fas fa-trophy"></i></div><div class="stat-value" id="ana-a-grade">0%</div><div class="stat-label">A Grade Students</div></div></div>
+        <div class="col-md-3"><div class="stat-card" style="--card-color:#FF6584"><div class="stat-icon" style="background:linear-gradient(135deg,#FF6584,#ff3d63)"><i class="fas fa-users"></i></div><div class="stat-value" id="ana-total-stu">0</div><div class="stat-label">Total Students</div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-6">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">Subject Performance</div></div>
+            <div class="card-body-custom" id="subject-chart"></div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">Fee Collection Overview</div></div>
+            <div class="card-body-custom" id="fees-chart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: PROFILE ═══ -->
+    <div class="page-content" id="page-profile">
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="card-custom" style="overflow:hidden">
+            <div class="profile-cover"></div>
+            <div style="padding:52px 24px 24px">
+              <div class="profile-avatar-large" id="profile-avatar-large">A</div>
+              <div style="padding-top:16px">
+                <div style="font-size:20px;font-weight:700" id="profile-name">Admin User</div>
+                <div style="color:var(--text-secondary);font-size:13px;margin-top:2px" id="profile-role-text">Administrator</div>
+                <div id="profile-stats-row" style="display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-8">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">Profile Settings</div></div>
+            <div class="card-body-custom">
+              <div class="form-row mb-4">
+                <div class="form-group"><div class="label-custom">First Name</div><input class="input-custom" id="p-fname" value="Admin"></div>
+                <div class="form-group"><div class="label-custom">Last Name</div><input class="input-custom" id="p-lname" value="User"></div>
+              </div>
+              <div class="form-group mb-4"><div class="label-custom">Email</div><input class="input-custom" id="p-email" value="admin@edu.com"></div>
+              <div class="form-group mb-4"><div class="label-custom">Phone</div><input class="input-custom" id="p-phone" value="+92 321 2820152"></div>
+              <div class="form-group mb-4"><div class="label-custom">Address</div><input class="input-custom" id="p-addr" value="FARIS INSTITUTE, Karachi"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn-primary-custom" onclick="saveProfile()"><i class="fas fa-save me-2"></i>Save Changes</button>
+                <button id="reset-data-btn" style="display:none;padding:9px 18px;background:rgba(255,101,132,0.08);border:1px solid rgba(255,101,132,0.25);border-radius:9px;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;" onclick="resetAllData()"><i class="fas fa-database me-2"></i>Reset All Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: STUDENT DASHBOARD ═══ -->
+    <div class="page-content" id="page-student-dashboard">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:24px;font-weight:700">Welcome back, <span id="student-name-dash">Student</span> &#128075;</h2>
+        <p style="color:var(--text-secondary);font-size:14px;margin-top:4px">Here's your learning overview</p>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card" style="--card-color:#6C63FF">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#A09CF7)"><i class="fas fa-book"></i></div>
+            <div class="stat-value" id="student-course-count">0</div>
+            <div class="stat-label">Enrolled Course</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card" style="--card-color:#43D9AD">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#43D9AD,#1fa880)"><i class="fas fa-star"></i></div>
+            <div class="stat-value" id="student-avg-grade">&mdash;</div>
+            <div class="stat-label">Best Grade</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card" style="--card-color:#FF6584">
+            <div class="stat-icon" style="background:linear-gradient(135deg,#FF6584,#ff3d63)"><i class="fas fa-rupee-sign"></i></div>
+            <div class="stat-value" id="student-fee-status">&mdash;</div>
+            <div class="stat-label">Fee Status</div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">My Courses</div></div>
+            <div class="card-body-custom"><div class="row g-3" id="student-courses"></div></div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card-custom">
+            <div class="card-header-custom"><div class="card-title-custom">Ask Teacher</div></div>
+            <div class="card-body-custom" style="text-align:center">
+              <div style="font-size:48px;margin-bottom:12px">&#128172;</div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Get help from your teacher instantly via WhatsApp</div>
+              <button class="btn-whatsapp w-100" onclick="askTeacher()"><i class="fab fa-whatsapp"></i>Ask Teacher Now</button>
+              <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">&#128222; +92 321 2820152</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE: ASSIGNMENTS ═══ -->
+    <div class="page-content" id="page-assignments">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="font-size:22px;font-weight:700" id="assignments-page-title">Assignments</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin-top:2px" id="assignments-page-sub">Create and manage student assignments</p>
+        </div>
+        <button class="btn-primary-custom" id="create-assignment-btn" onclick="openModal('create-assignment-modal')"><i class="fas fa-plus me-2"></i>Create Assignment</button>
+      </div>
+      <div id="assignments-content"></div>
+    </div>
+
+  </div><!-- end main-content -->
+</div><!-- end app -->
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- ══════════════════════════════════════════════════════
+     CREATE ASSIGNMENT MODAL (admin/teacher)
+══════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════
+     CREATE ASSIGNMENT MODAL (admin/teacher)
+══════════════════════════════════════════════════════ -->
+<!-- CREATE ASSIGNMENT MODAL -->
+<div class="modal-overlay" id="create-assignment-modal">
+  <div class="modal-box" style="width:500px">
+    <button class="modal-close" onclick="closeModal('create-assignment-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Create Assignment</div>
+    <div class="modal-subtitle">Students will submit their own work with a custom task name</div>
+    <div class="form-row mt-3">
+      <div class="form-group">
+        <div class="label-custom">Class / Course *</div>
+        <select id="asgn-class" class="input-custom">
+          <option value="">-- Select Class --</option>
+          <option>MS Word</option><option>MS Excel</option>
+          <option>PowerPoint</option><option>Full Office Suite</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="label-custom">Due Date *</div>
+        <input type="date" id="asgn-due" class="input-custom">
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Assignment Title *</div>
+      <input type="text" id="asgn-title" class="input-custom" placeholder="e.g. Chapter 3 Practice Work">
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Instructions (optional)</div>
+      <textarea id="asgn-desc" class="input-custom" rows="3" style="resize:vertical;min-height:70px" placeholder="Describe what students should do..."></textarea>
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Max Marks (out of 30)</div>
+      <input type="number" id="asgn-maxmarks" class="input-custom" value="30" min="1" max="30">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn-primary-custom flex-fill" onclick="createAssignment()"><i class="fas fa-paper-plane me-2"></i>Publish</button>
+      <button class="btn-secondary-custom" onclick="closeModal('create-assignment-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT ASSIGNMENT MODAL (student) -->
+<div class="modal-overlay" id="submit-assignment-modal">
+  <div class="modal-box" style="width:480px">
+    <button class="modal-close" onclick="closeModal('submit-assignment-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="submit-asgn-title">Submit Assignment</div>
+    <div class="modal-subtitle" id="submit-asgn-desc"></div>
+    <input type="hidden" id="submit-asgn-id">
+    <div class="form-group mt-3">
+      <div class="label-custom">Your Task / Work Name *</div>
+      <input type="text" id="submit-task-label" class="input-custom" placeholder="e.g. My letterhead design, Practice file 2...">
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Give your submission a short name so teacher knows what it is</div>
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Upload File (PDF, DOC, DOCX — max 5MB)</div>
+      <div onclick="document.getElementById('asgn-file-input').click()"
+        style="border:2px dashed var(--border);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:var(--transition)"
+        onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div style="font-size:30px;margin-bottom:8px">📁</div>
+        <div style="font-weight:600;font-size:13px;margin-bottom:3px">Click to browse</div>
+        <div style="font-size:11px;color:var(--text-secondary)">PDF · DOC · DOCX</div>
+      </div>
+      <input type="file" id="asgn-file-input" accept=".pdf,.doc,.docx" style="display:none" onchange="handleFileSelect(this)">
+      <div id="file-preview" style="display:none;margin-top:10px;padding:10px 14px;background:rgba(108,99,255,0.08);border:1px solid var(--border);border-radius:10px;font-size:13px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <i class="fas fa-file-alt" style="color:var(--primary)"></i>
+          <span id="file-preview-name" style="flex:1"></span>
+          <span id="file-preview-size" style="color:var(--text-secondary);font-size:11px"></span>
+          <i class="fas fa-times" style="cursor:pointer;color:var(--accent)" onclick="clearFileSelection()"></i>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn-primary-custom flex-fill" onclick="submitTaskFile()"><i class="fas fa-upload me-2"></i>Submit</button>
+      <button class="btn-secondary-custom" onclick="closeModal('submit-assignment-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="grade-submission-modal">
+  <div class="modal-box" style="width:460px">
+    <button class="modal-close" onclick="closeModal('grade-submission-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Grade Submission</div>
+    <div class="modal-subtitle" id="grade-sub-student-name">Student submission</div>
+    <input type="hidden" id="grade-sub-id">
+    <div style="padding:12px 0;margin:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Submitted File:</div>
+      <div id="grade-sub-file" style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(108,99,255,0.06);border-radius:10px;font-size:13px">
+        <i class="fas fa-file-alt" style="color:var(--primary)"></i>
+        <span id="grade-sub-filename"></span>
+        <button class="btn-primary-custom btn-sm-custom" style="margin-left:auto;font-size:11px" onclick="downloadSubmission()"><i class="fas fa-download me-1"></i>Download</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Marks Awarded <span id="grade-maxmarks-label" style="font-weight:400;text-transform:none;letter-spacing:0">(out of 30)</span></div>
+      <input type="number" id="grade-marks" class="input-custom" min="0" max="30" placeholder="e.g. 25">
+    </div>
+    <div class="form-group">
+      <div class="label-custom">Feedback (optional)</div>
+      <textarea id="grade-feedback" class="input-custom" rows="2" style="resize:vertical" placeholder="Write comments for the student..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn-primary-custom flex-fill" onclick="saveGrade()"><i class="fas fa-check me-2"></i>Save Grade</button>
+      <button class="btn-secondary-custom" onclick="closeModal('grade-submission-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     VIEW SUBMISSIONS MODAL (admin/teacher per-assignment)
+══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="view-submissions-modal">
+  <div class="modal-box" style="width:680px;max-width:98vw">
+    <button class="modal-close" onclick="closeModal('view-submissions-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="vsm-title">Submissions</div>
+    <div class="modal-subtitle" id="vsm-sub"></div>
+    <div id="vsm-body" style="margin-top:16px;max-height:420px;overflow-y:auto"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="add-student-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('add-student-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Add New Student</div>
+    <div class="modal-subtitle">Student will receive login credentials automatically</div>
+    <div class="form-row">
+      <div class="form-group"><div class="label-custom">First Name*</div><input class="input-custom" id="s-fname" placeholder="Ali"></div>
+      <div class="form-group"><div class="label-custom">Last Name*</div><input class="input-custom" id="s-lname" placeholder="Hassan"></div>
+    </div>
+    <div class="form-group"><div class="label-custom">Email*</div><input type="email" class="input-custom" id="s-email" placeholder="ali@example.com"></div>
+    <div class="form-group"><div class="label-custom">Phone</div><input class="input-custom" id="s-phone" placeholder="+92 300 0000000"></div>
+    <div class="form-row">
+      <div class="form-group"><div class="label-custom">Course</div><select class="input-custom" id="s-course"><option>MS Word</option><option>MS Excel</option><option>PowerPoint</option><option>Full Office Suite</option></select></div>
+      <div class="form-group"><div class="label-custom">Monthly Fee (Rs.)</div><input type="number" class="input-custom" id="s-fee" placeholder="2500"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn-primary-custom flex-fill" onclick="addStudent()"><i class="fas fa-user-plus me-2"></i>Add Student</button>
+      <button class="btn-secondary-custom" onclick="closeModal('add-student-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Question Modal -->
+<div class="modal-overlay" id="add-question-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('add-question-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Add Quiz Question</div>
+    <div class="modal-subtitle">Creating for: <span id="modal-subject-label" style="color:var(--primary-light)">MS Word</span></div>
+    <div class="form-group"><div class="label-custom">Question*</div><textarea class="input-custom" id="q-text" rows="2" placeholder="Type your question here..." style="resize:none"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><div class="label-custom">Option A*</div><input class="input-custom" id="q-a" placeholder="Option A"></div>
+      <div class="form-group"><div class="label-custom">Option B*</div><input class="input-custom" id="q-b" placeholder="Option B"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><div class="label-custom">Option C*</div><input class="input-custom" id="q-c" placeholder="Option C"></div>
+      <div class="form-group"><div class="label-custom">Option D*</div><input class="input-custom" id="q-d" placeholder="Option D"></div>
+    </div>
+    <div class="form-group"><div class="label-custom">Correct Answer</div><select class="input-custom" id="q-correct"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select></div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn-primary-custom flex-fill" onclick="saveQuestion()"><i class="fas fa-plus me-2"></i>Add Question</button>
+      <button class="btn-secondary-custom" onclick="closeModal('add-question-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fee Receipt Modal -->
+<div class="modal-overlay" id="fee-receipt-modal">
+  <div class="modal-box" style="max-width:360px">
+    <button class="modal-close" onclick="closeModal('fee-receipt-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Fee Receipt</div>
+    <div style="background:var(--bg-card2);border-radius:12px;padding:20px;margin:16px 0">
+      <div style="text-align:center;margin-bottom:16px;font-size:13px;font-weight:700;color:var(--text-secondary);letter-spacing:1px">FARIS INSTITUTE</div>
+      <div style="display:grid;gap:10px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary);font-size:13px">Student</span><span style="font-weight:600;font-size:13px" id="receipt-name">—</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary);font-size:13px">Course</span><span style="font-weight:600;font-size:13px" id="receipt-course">—</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary);font-size:13px">Amount</span><span style="font-weight:700;font-size:14px;color:var(--accent2)" id="receipt-amount">Rs.0</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text-secondary);font-size:13px">Status</span><span class="badge-custom badge-success" id="receipt-status">Paid</span></div>
+      </div>
+    </div>
+    <button class="btn-primary-custom w-100" onclick="printReceipt()"><i class="fas fa-download me-2"></i>Download PDF</button>
+  </div>
+</div>
+
+<!-- Quiz Result Modal -->
+<div class="modal-overlay" id="quiz-result-modal">
+  <div class="modal-box" style="text-align:center;max-width:400px">
+    <div class="modal-title" style="text-align:center">Quiz Complete! &#127881;</div>
+    <div style="margin:24px 0">
+      <div class="grade-circle grade-A" id="result-grade-circle" style="width:80px;height:80px;font-size:32px;margin:0 auto 16px">A</div>
+      <div style="font-family:Syne,sans-serif;font-size:28px;font-weight:800" id="result-score">0/0</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:4px" id="result-percentage">0% Score</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:20px">
+      <div style="text-align:center;padding:12px 20px;background:rgba(67,217,173,0.1);border-radius:10px;flex:1">
+        <div style="font-size:22px;font-weight:800;color:var(--accent2)" id="result-correct">0</div>
+        <div style="font-size:11px;color:var(--text-secondary)">Correct</div>
+      </div>
+      <div style="text-align:center;padding:12px 20px;background:rgba(255,101,132,0.1);border-radius:10px;flex:1">
+        <div style="font-size:22px;font-weight:800;color:var(--accent)" id="result-wrong">0</div>
+        <div style="font-size:11px;color:var(--text-secondary)">Wrong</div>
+      </div>
+    </div>
+    <div id="result-breakdown" style="display:none;text-align:left;margin-bottom:16px"></div>
+    <div id="result-actions" style="display:flex;gap:10px"></div>
+  </div>
+</div>
+
+<!-- Create Account Modal -->
+<div class="modal-overlay" id="create-account-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('create-account-modal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Create Account</div>
+    <div class="modal-subtitle">Create a login for a new teacher or student</div>
+    <div class="form-group">
+      <div class="label-custom">Role</div>
+      <select class="input-custom" id="new-acc-role" onchange="toggleAccountFields()">
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><div class="label-custom">First Name*</div><input class="input-custom" id="new-fname" placeholder="First name"></div>
+      <div class="form-group"><div class="label-custom">Last Name*</div><input class="input-custom" id="new-lname" placeholder="Last name"></div>
+    </div>
+    <div class="form-group"><div class="label-custom">Email*</div><input type="email" class="input-custom" id="new-email" placeholder="email@example.com"></div>
+    <div class="form-group"><div class="label-custom">Phone</div><input class="input-custom" id="new-phone" placeholder="+92 300 0000000"></div>
+    <div class="form-group"><div class="label-custom">Password*</div><input type="password" class="input-custom" id="new-pass" placeholder="Set a password"></div>
+    <div id="student-extra-fields" style="display:none">
+      <div class="form-row">
+        <div class="form-group"><div class="label-custom">Course</div><select class="input-custom" id="new-course"><option>MS Word</option><option>MS Excel</option><option>PowerPoint</option><option>Full Office Suite</option></select></div>
+        <div class="form-group"><div class="label-custom">Monthly Fee</div><input type="number" class="input-custom" id="new-fee" placeholder="2500"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn-primary-custom flex-fill" onclick="createAccount()"><i class="fas fa-user-plus me-2"></i>Create Account</button>
+      <button class="btn-secondary-custom" onclick="closeModal('create-account-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Custom Confirm Modal -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal-box" style="max-width:360px;text-align:center;">
+    <div style="width:56px;height:56px;background:rgba(255,101,132,0.12);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;color:var(--accent);"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="modal-title" id="confirm-title" style="text-align:center;margin-bottom:6px;">Are you sure?</div>
+    <div id="confirm-msg" style="text-align:center;color:var(--text-secondary);font-size:13px;margin-bottom:24px;">This action cannot be undone.</div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-danger-custom flex-fill" style="padding:12px;font-size:14px;font-weight:700;border-radius:10px;" onclick="_confirmYes()"><i class="fas fa-trash me-2"></i>Yes, Delete</button>
+      <button class="btn-secondary-custom flex-fill" style="padding:12px;" onclick="closeModal('confirm-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// CUSTOM CONFIRM (replaces browser confirm() which is blocked in iframes)
+// ═══════════════════════════════════════════════════════
+var _confirmCallback = null;
+function _customConfirm(title, msg, callback) {
+  _confirmCallback = callback;
+  var t = document.getElementById('confirm-title');
+  var m = document.getElementById('confirm-msg');
+  if (t) t.textContent = title;
+  if (m) m.textContent = msg;
+  openModal('confirm-modal');
+}
+function _confirmYes() {
+  closeModal('confirm-modal');
+  if (_confirmCallback) { var cb = _confirmCallback; _confirmCallback = null; cb(); }
+}
+
+// ═══════════════════════════════════════════════════════
+// DATA & CONFIG
+// ═══════════════════════════════════════════════════════
+var INST_NAME  = 'FARIS INSTITUTE OF EDUCATIONAL LEARNING & DEVELOPMENT';
+var INST_SHORT = 'FARIS INSTITUTE';
+var WA_NUMBER  = '923212820152';
+var STORAGE_KEY    = 'faris_institute_data';
+var STORAGE_VER    = 'v3'; // bump this to wipe stale localStorage on all clients
+
+var DEMO_USERS = {
+  'admin@edu.com': { pass:'admin123', role:'admin', name:'Admin User', avatar:'A', email:'admin@edu.com' }
+};
+
+var STUDENTS = [];
+var TEACHERS = [];
+var notifData = [];
+var _studentIdCounter = 1;
+var _teacherIdCounter = 1;
+
+var currentUser      = null;
+var sidebarCollapsed = false;
+var currentSubject   = 'MS Word';
+var quizQuestions    = {};
+var activeQuiz       = { questions:[], current:0, answers:[], timer:null, timeLeft:30, timePerQ:30, subject:'' };
+var attemptHistory   = [];
+var _pendingJSON     = [];
+var assignments      = []; // { id, title, desc, dueDate, createdBy, createdAt }
+var assignmentSubmissions = []; // { id, assignmentId, studentEmail, studentName, fileName, fileData, fileType, submittedAt, marks, feedback }
+var _assignmentIdCounter = 1;
+var _submissionIdCounter = 1;
+
+// ═══════════════════════════════════════════════════════
+// PERSISTENCE — save/load all app data to localStorage
+// ═══════════════════════════════════════════════════════
+function saveData() {
+  try {
+    var payload = {
+      STUDENTS: STUDENTS,
+      TEACHERS: TEACHERS,
+      notifData: notifData,
+      _studentIdCounter: _studentIdCounter,
+      _teacherIdCounter: _teacherIdCounter,
+      DEMO_USERS: DEMO_USERS,
+      quizQuestions: quizQuestions,
+      attemptHistory: attemptHistory,
+      monthlyFees: monthlyFees,
+      assignments: assignments,
+      assignmentSubmissions: assignmentSubmissions,
+      _assignmentIdCounter: _assignmentIdCounter,
+      _submissionIdCounter: _submissionIdCounter
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    localStorage.setItem(STORAGE_KEY + '_ver', STORAGE_VER);
+  } catch(e) { console.warn('Save failed:', e); }
+}
+
+function loadData() {
+  try {
+    // Wipe stale data from old versions (which had sample questions pre-loaded)
+    var ver = localStorage.getItem(STORAGE_KEY + '_ver');
+    if (ver !== STORAGE_VER) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(STORAGE_KEY + '_ver', STORAGE_VER);
+      return; // start fresh
+    }
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    var d = JSON.parse(raw);
+    if (d.STUDENTS)           STUDENTS           = d.STUDENTS;
+    if (d.TEACHERS)           TEACHERS           = d.TEACHERS;
+    if (d.notifData)          notifData          = d.notifData;
+    if (d._studentIdCounter)  _studentIdCounter  = d._studentIdCounter;
+    if (d._teacherIdCounter)  _teacherIdCounter  = d._teacherIdCounter;
+    if (d.quizQuestions)      quizQuestions      = d.quizQuestions;
+    if (d.attemptHistory)     attemptHistory     = d.attemptHistory;
+    if (d.monthlyFees)        monthlyFees        = d.monthlyFees;
+    if (d.assignments)               assignments               = d.assignments;
+    if (d.assignmentSubmissions)     assignmentSubmissions     = d.assignmentSubmissions;
+    if (d._assignmentIdCounter)      _assignmentIdCounter      = d._assignmentIdCounter;
+    if (d._submissionIdCounter)      _submissionIdCounter      = d._submissionIdCounter;
+    // Merge saved accounts — always keep admin, merge in teacher/student accounts
+    if (d.DEMO_USERS) {
+      Object.keys(d.DEMO_USERS).forEach(function(email) {
+        if (email !== 'admin@edu.com') DEMO_USERS[email] = d.DEMO_USERS[email];
+      });
+    }
+  } catch(e) { console.warn('Load failed:', e); }
+}
+
+function clearData() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  STUDENTS = []; TEACHERS = []; notifData = [];
+  _studentIdCounter = 1; _teacherIdCounter = 1;
+  quizQuestions = {}; attemptHistory = {}; monthlyFees = {};
+  assignments = []; assignmentSubmissions = [];
+  _assignmentIdCounter = 1; _submissionIdCounter = 1;
+  // Reset DEMO_USERS to admin only
+  Object.keys(DEMO_USERS).forEach(function(k){ if(k !== 'admin@edu.com') delete DEMO_USERS[k]; });
+}
+
+var NAV_CONFIG = {
+  admin: [
+    { section:'Main' },
+    { id:'dashboard',     label:'Dashboard',     icon:'fas fa-home',            page:'dashboard' },
+    { id:'analytics',     label:'Analytics',     icon:'fas fa-chart-bar',       page:'analytics' },
+    { section:'Students' },
+    { id:'students',      label:'Students',      icon:'fas fa-users',           page:'students' },
+    { id:'fees',          label:'Fees',          icon:'fas fa-rupee-sign',      page:'fees' },
+    { id:'results',       label:'Results',       icon:'fas fa-clipboard-check', page:'results' },
+    { id:'assignments',   label:'Assignments',   icon:'fas fa-file-alt',        page:'assignments' },
+    { section:'Learning' },
+    { id:'quiz',          label:'Quiz Builder',  icon:'fas fa-question-circle', page:'quiz' },
+    { section:'Admin' },
+    { id:'manage-users',  label:'Manage Accounts', icon:'fas fa-user-cog',     page:'manage-users' },
+    { id:'notifications', label:'Notifications', icon:'fas fa-bell',           page:'notifications' },
+    { id:'profile',       label:'Profile',       icon:'fas fa-user',           page:'profile' }
+  ],
+  teacher: [
+    { section:'Main' },
+    { id:'dashboard',     label:'Dashboard',     icon:'fas fa-home',            page:'dashboard' },
+    { section:'Students' },
+    { id:'students',      label:'Students',      icon:'fas fa-users',           page:'students' },
+    { id:'fees',          label:'Fees',          icon:'fas fa-rupee-sign',      page:'fees' },
+    { id:'results',       label:'Results',       icon:'fas fa-clipboard-check', page:'results' },
+    { id:'assignments',   label:'Assignments',   icon:'fas fa-file-alt',        page:'assignments' },
+    { section:'Learning' },
+    { id:'quiz',          label:'Quiz Builder',  icon:'fas fa-question-circle', page:'quiz' },
+    { section:'Account' },
+    { id:'notifications', label:'Notifications', icon:'fas fa-bell',           page:'notifications' },
+    { id:'profile',       label:'Profile',       icon:'fas fa-user',           page:'profile' }
+  ],
+  student: [
+    { section:'Main' },
+    { id:'student-dashboard', label:'My Dashboard', icon:'fas fa-home',        page:'student-dashboard' },
+    { section:'Learning' },
+    { id:'quiz',          label:'My Quizzes',    icon:'fas fa-question-circle', page:'quiz' },
+    { id:'results',       label:'My Results',    icon:'fas fa-clipboard-check', page:'results' },
+    { id:'assignments',   label:'My Assignments',icon:'fas fa-file-alt',        page:'assignments' },
+    { section:'Finance' },
+    { id:'fees',          label:'My Fees',       icon:'fas fa-rupee-sign',      page:'fees' },
+    { section:'Account' },
+    { id:'notifications', label:'Notifications', icon:'fas fa-bell',           page:'notifications' },
+    { id:'profile',       label:'Profile',       icon:'fas fa-user',           page:'profile' }
+  ]
+};
+
+// ═══════════════════════════════════════════════════════
+// SPLASH & INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('load', function() {
+  loadData(); // restore all saved data before anything renders
+  setTimeout(function() {
+    document.getElementById('splash').classList.add('hide');
+    var ld = document.getElementById('loading');
+    ld.classList.add('show');
+    setTimeout(function() {
+      ld.classList.add('hide');
+      setTimeout(function() {
+        ld.style.display = 'none';
+        document.getElementById('login-page').classList.add('show');
+      }, 600);
+    }, 2000);
+  }, 2500);
+});
+
+// ═══════════════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════════════
+function fillCredentials() {
+  document.getElementById('login-email').value = 'admin@edu.com';
+  document.getElementById('login-password').value = 'admin123';
+  document.getElementById('login-error').style.display = 'none';
+  var btn = document.querySelector('.btn-login');
+  if (btn) { btn.style.transform='scale(1.03)'; setTimeout(function(){btn.style.transform='';},200); }
+}
+
+function togglePwdVis() {
+  var inp = document.getElementById('login-password');
+  var eye = document.getElementById('pwd-eye');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    eye.innerHTML = '<i class="fas fa-eye-slash"></i>';
+  } else {
+    inp.type = 'password';
+    eye.innerHTML = '<i class="fas fa-eye"></i>';
+  }
+}
+
+function doLogin() {
+  var email = document.getElementById('login-email').value.trim().toLowerCase();
+  var pass  = document.getElementById('login-password').value;
+  var errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+  if (!email || !pass) { showLoginError('Please enter your email and password.'); return; }
+  var user = DEMO_USERS[email];
+  if (!user || user.pass !== pass) { showLoginError('Invalid email or password. Please try again.'); return; }
+  currentUser = { role:user.role, name:user.name, avatar:user.avatar, email:email };
+  document.getElementById('login-page').classList.remove('show');
+  initApp();
+}
+
+function showLoginError(msg) {
+  var err = document.getElementById('login-error');
+  err.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>' + msg;
+  err.style.display = 'block';
+  setTimeout(function() { err.style.display = 'none'; }, 5000);
+}
+
+function doLogout() {
+  clearInterval(activeQuiz.timer);
+  // Save session data before logging out
+  saveData();
+  document.getElementById('app').classList.remove('show');
+  // Clear only session state — NOT the persistent data
+  currentUser = null;
+  activeQuiz  = { questions:[], current:0, answers:[], timer:null, timeLeft:30, timePerQ:30, subject:'' };
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-password').type = 'password';
+  var eye = document.getElementById('pwd-eye');
+  if (eye) eye.innerHTML = '<i class="fas fa-eye"></i>';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('login-page').classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════════════════════
+function initApp() {
+  var role = currentUser.role;
+  document.getElementById('sb-avatar').textContent = currentUser.avatar;
+  document.getElementById('sb-name').textContent   = currentUser.name;
+  document.getElementById('sb-role').textContent   = role.charAt(0).toUpperCase() + role.slice(1);
+  var saf = document.getElementById('sb-avatar-footer'); if(saf) saf.textContent = currentUser.avatar;
+  var snf = document.getElementById('sb-name-footer');   if(snf) snf.textContent = currentUser.name;
+  var srf = document.getElementById('sb-role-footer');   if(srf) srf.textContent = role.charAt(0).toUpperCase() + role.slice(1);
+  document.getElementById('topbar-avatar').textContent = currentUser.avatar;
+  document.getElementById('profile-avatar-large').textContent = currentUser.avatar;
+  document.getElementById('profile-name').textContent = currentUser.name;
+  document.getElementById('profile-role-text').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+  var np = currentUser.name.split(' ');
+  var pf=document.getElementById('p-fname'); var pl=document.getElementById('p-lname'); var pe=document.getElementById('p-email');
+  if(pf) pf.value = np[0]||'';
+  if(pl) pl.value = np.slice(1).join(' ')||'';
+  if(pe) pe.value = currentUser.email||'';
+  if(role === 'student') { var el=document.getElementById('student-name-dash'); if(el) el.textContent=currentUser.name; }
+  // quizQuestions loaded from localStorage by loadData()
+  buildNav(role);
+  document.getElementById('app').classList.add('show');
+  renderDashboardStats();
+  showPage(role === 'student' ? 'student-dashboard' : 'dashboard');
+}
+
+function buildNav(role) {
+  var nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  (NAV_CONFIG[role] || NAV_CONFIG.admin).forEach(function(item) {
+    if (item.section) {
+      nav.innerHTML += '<div class="nav-section">' + item.section + '</div>';
+    } else {
+      nav.innerHTML += '<div class="nav-item" id="nav-' + item.id + '" onclick="showPage(\'' + item.page + '\')">' +
+        '<i class="nav-icon ' + item.icon + '"></i><span class="nav-label">' + item.label + '</span></div>';
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showPage(pageId) {
+  var role = currentUser ? currentUser.role : 'admin';
+  if ((pageId==='analytics'||pageId==='manage-users') && role!=='admin') { showToast('Access denied.','danger'); return; }
+  if (pageId==='dashboard' && role==='student') pageId = 'student-dashboard';
+  document.querySelectorAll('.page-content').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+  var page = document.getElementById('page-' + pageId); if (page) page.classList.add('active');
+  var navEl = document.getElementById('nav-' + pageId); if (navEl) navEl.classList.add('active');
+  var titles = { dashboard:'Dashboard', analytics:'Analytics', students:'Students', fees:'Fees',
+    quiz: role==='student' ? 'My Quizzes' : 'Quiz Builder',
+    results:'Results', notifications:'Notifications', profile:'Profile',
+    'student-dashboard':'My Dashboard', 'manage-users':'Manage Accounts',
+    assignments: role==='student' ? 'My Assignments' : 'Assignments' };
+  document.getElementById('topbar-title').textContent = titles[pageId] || INST_SHORT;
+  if (pageId==='students')          renderStudentsTable();
+  if (pageId==='fees') {
+    var now = new Date();
+    var ys = document.getElementById('fees-year-select'); if(ys) ys.value = now.getFullYear().toString();
+    var ms = document.getElementById('fees-month-select'); if(ms) ms.value = now.getMonth().toString();
+    renderFeesTable();
+  }
+  if (pageId==='results')           renderResults();
+  if (pageId==='notifications')     renderNotifications();
+  if (pageId==='quiz')              renderQuizPage();
+  if (pageId==='manage-users')      renderManageUsers();
+  if (pageId==='profile')           renderProfileStats();
+  if (pageId==='analytics')         { renderAnalytics(); setTimeout(renderSubjectChart,100); }
+  if (pageId==='student-dashboard') { renderStudentDashStats(); renderStudentCourses(); }
+  if (pageId==='assignments')        renderAssignmentsPage();
+  if (pageId==='dashboard')         { renderRecentStudents(); renderDashboardStats(); setTimeout(renderEnrollmentChart,100); }
+}
+
+function toggleSidebar() {
+  sidebarCollapsed = !sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed', sidebarCollapsed);
+  document.getElementById('main-content').classList.toggle('collapsed', sidebarCollapsed);
+}
+
+var isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.getElementById('theme-icon').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+  var sets = isDark
+    ? ['#0F0F1A','#16162A','#1E1E36','#F0F0FF','#8A8AB0','rgba(108,99,255,0.15)','rgba(22,22,42,0.85)']
+    : ['#F0F0F8','#FFFFFF','#F8F8FF','#1A1A2E','#6E6E99','rgba(108,99,255,0.2)','rgba(255,255,255,0.9)'];
+  ['--bg-dark','--bg-card','--bg-card2','--text-primary','--text-secondary','--border','--glass']
+    .forEach(function(v,i) { document.documentElement.style.setProperty(v, sets[i]); });
+}
+
+function openModal(id)  { var m=document.getElementById(id); if(m) m.classList.add('show'); }
+function closeModal(id) { var m=document.getElementById(id); if(m) m.classList.remove('show'); }
+document.addEventListener('click', function(e) { if(e.target.classList.contains('modal-overlay')) e.target.classList.remove('show'); });
+
+// ═══════════════════════════════════════════════════════
+// STUDENTS
+// ═══════════════════════════════════════════════════════
+function addStudent() {
+  var fname  = document.getElementById('s-fname').value.trim();
+  var lname  = document.getElementById('s-lname').value.trim();
+  var email  = document.getElementById('s-email').value.trim().toLowerCase();
+  var phone  = document.getElementById('s-phone').value.trim();
+  var course = document.getElementById('s-course').value;
+  var fee    = parseInt(document.getElementById('s-fee').value) || 2500;
+  if (!fname || !lname || !email) { showToast('Please fill First Name, Last Name and Email.','danger'); return; }
+  if (DEMO_USERS[email]) { showToast('An account with this email already exists.','danger'); return; }
+  var newId = _studentIdCounter++;
+  STUDENTS.push({ id:newId, name:fname+' '+lname, email:email, phone:phone, course:course, fee:fee, feeStatus:'Unpaid', grade:'—', marks:0 });
+  DEMO_USERS[email] = { pass:'pass123', role:'student', name:fname+' '+lname, avatar:fname[0].toUpperCase(), email:email };
+  closeModal('add-student-modal');
+  ['s-fname','s-lname','s-email','s-phone','s-fee'].forEach(function(id) { document.getElementById(id).value = ''; });
+  renderStudentsTable(); renderRecentStudents(); renderFeesTable(); renderDashboardStats();
+  saveData();
+  showToast('Student added! Login: ' + email + ' / pass123','success');
+}
+
+function deleteStudent(id) {
+  id = parseInt(id);
+  _customConfirm('Delete Student', 'This will permanently remove the student and their login account.', function() {
+    var stu = STUDENTS.find(function(s) { return s.id === id; });
+    if (stu && DEMO_USERS[stu.email]) delete DEMO_USERS[stu.email];
+    STUDENTS = STUDENTS.filter(function(s) { return s.id !== id; });
+    renderStudentsTable(); renderRecentStudents(); renderFeesTable(); renderDashboardStats();
+    saveData();
+    showToast('Student removed.','info');
+  });
+}
+
+function renderStudentsTable() {
+  var tbody = document.getElementById('all-students-table'); if (!tbody) return;
+  if (!STUDENTS.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:50px;color:var(--text-secondary)"><i class="fas fa-users" style="font-size:32px;opacity:0.25;display:block;margin-bottom:12px"></i>No students yet. Click <strong>Add Student</strong> to get started.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = STUDENTS.map(function(s) {
+    var fc = s.feeStatus==='Paid' ? 'badge-success' : 'badge-danger';
+    var gc = s.grade==='A' ? 'badge-success' : s.grade==='B' ? 'badge-primary' : 'badge-warning';
+    var waMsg = encodeURIComponent('Hi ' + s.name + ', this is a message from ' + INST_SHORT + '.');
+    return '<tr>' +
+      '<td><div style="display:flex;align-items:center;gap:10px">' +
+        '<div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">' + s.name[0].toUpperCase() + '</div>' +
+        '<div><div style="font-weight:600;font-size:13px">' + s.name + '</div><div style="font-size:11px;color:var(--text-secondary)">' + (s.phone||'') + '</div></div>' +
+      '</div></td>' +
+      '<td style="color:var(--text-secondary);font-size:13px">' + s.email + '</td>' +
+      '<td><span class="badge-custom badge-primary">' + s.course + '</span></td>' +
+      '<td><span class="badge-custom ' + fc + '">' + s.feeStatus + '</span></td>' +
+      '<td><span class="badge-custom ' + gc + '">' + s.grade + '</span></td>' +
+      '<td><div style="display:flex;gap:6px">' +
+        '<a href="https://wa.me/' + WA_NUMBER + '?text=' + waMsg + '" target="_blank" class="btn-secondary-custom btn-sm-custom"><i class="fab fa-whatsapp"></i></a>' +
+        '<button class="btn-danger-custom" onclick="deleteStudent(' + s.id + ')"><i class="fas fa-trash"></i></button>' +
+      '</div></td></tr>';
+  }).join('');
+}
+
+function renderRecentStudents() {
+  var tbody = document.getElementById('recent-students-table'); if (!tbody) return;
+  if (!STUDENTS.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-secondary)">No students yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = STUDENTS.slice(0,5).map(function(s) {
+    var fc = s.feeStatus==='Paid' ? 'badge-success' : 'badge-danger';
+    var gc = s.grade==='A' ? 'badge-success' : s.grade==='B' ? 'badge-primary' : 'badge-warning';
+    return '<tr>' +
+      '<td><div style="display:flex;align-items:center;gap:8px">' +
+        '<div style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">' + s.name[0].toUpperCase() + '</div>' +
+        '<span style="font-weight:600;font-size:13px">' + s.name + '</span></div></td>' +
+      '<td><span class="badge-custom badge-primary">' + s.course + '</span></td>' +
+      '<td><span class="badge-custom ' + fc + '">' + s.feeStatus + '</span></td>' +
+      '<td><span class="badge-custom ' + gc + '">' + s.grade + '</span></td>' +
+      '<td><button class="btn-danger-custom" onclick="deleteStudent(' + s.id + ')"><i class="fas fa-trash"></i></button></td></tr>';
+  }).join('');
+}
+
+function renderDashboardStats() {
+  var e1 = document.getElementById('stat-total-students'); if(e1) e1.textContent = STUDENTS.length;
+  var e2 = document.getElementById('stat-total-teachers'); if(e2) e2.textContent = TEACHERS.length;
+  var paid = STUDENTS.filter(function(s) { return s.feeStatus==='Paid'; });
+  var tot  = paid.reduce(function(a,s) { return a+s.fee; }, 0);
+  var e3 = document.getElementById('stat-fees-collected'); if(e3) e3.textContent = 'Rs.' + tot.toLocaleString();
+  var courses = {}; STUDENTS.forEach(function(s) { courses[s.course]=true; });
+  var e4 = document.getElementById('stat-total-courses'); if(e4) e4.textContent = Object.keys(courses).length;
+  var e5 = document.getElementById('fees-stat-total-students'); if(e5) e5.textContent = STUDENTS.length;
+}
+
+// ═══════════════════════════════════════════════════════
+// FEES
+// ═══════════════════════════════════════════════════════
+// ── MONTHLY FEES SYSTEM ─────────────────────────────────
+// monthlyFees[studentId][year][monthIndex] = { status:'Paid'|'Unpaid'|'Waived', note:'' }
+var monthlyFees = {};
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var _mfm = { sid:null, year:null, month:null }; // active modal context
+
+function getMonthFee(sid, year, month) {
+  sid = String(sid); year = String(year); month = String(month);
+  if (!monthlyFees[sid]) monthlyFees[sid] = {};
+  if (!monthlyFees[sid][year]) monthlyFees[sid][year] = {};
+  if (!monthlyFees[sid][year][month]) monthlyFees[sid][year][month] = { status:'Unpaid', note:'' };
+  return monthlyFees[sid][year][month];
+}
+
+function renderFeesTable() {
+  var wrapper = document.getElementById('fees-table-wrapper'); if (!wrapper) return;
+  var role = currentUser ? currentUser.role : 'admin';
+  var isReadonly = role === 'student';
+  var rows = isReadonly ? STUDENTS.filter(function(s){ return s.email===currentUser.email; }) : STUDENTS;
+  var yearEl = document.getElementById('fees-year-select');
+  var modeEl = document.getElementById('fees-view-mode');
+  var monthEl = document.getElementById('fees-month-select');
+  var year = yearEl ? yearEl.value : '2025';
+  var mode = modeEl ? modeEl.value : 'monthly';
+  if (monthEl) monthEl.style.display = (mode==='single') ? '' : 'none';
+  var selMonth = monthEl ? parseInt(monthEl.value) : new Date().getMonth();
+
+  // Update tip visibility
+  var tip = document.getElementById('fees-grid-tip');
+  if (tip) tip.style.display = isReadonly ? 'none' : '';
+
+  // ── Calculate stats ──
+  var totalPaid = 0, totalPend = 0, fullyPaid = 0, paidMonthsCount = 0, pendMonthsCount = 0;
+  STUDENTS.forEach(function(s) {
+    var allPaid = true;
+    MONTHS.forEach(function(_,mi) {
+      var rec = getMonthFee(s.id, year, mi);
+      if (rec.status==='Paid') {
+        totalPaid += s.fee;
+        paidMonthsCount++;
+      } else if (rec.status!=='Waived') {
+        totalPend += s.fee;
+        pendMonthsCount++;
+        allPaid = false;
+      }
+    });
+    if (allPaid) fullyPaid++;
+  });
+  var ep=document.getElementById('fees-paid-amount');    if(ep) ep.textContent='Rs.'+totalPaid.toLocaleString();
+  var en=document.getElementById('fees-pending-amount'); if(en) en.textContent='Rs.'+totalPend.toLocaleString();
+  var es=document.getElementById('fees-stat-total-students'); if(es) es.textContent=STUDENTS.length;
+  var ef=document.getElementById('fees-fully-paid'); if(ef) ef.textContent=fullyPaid;
+  var epm=document.getElementById('fees-paid-months'); if(epm) epm.textContent=paidMonthsCount;
+  var enm=document.getElementById('fees-pending-months'); if(enm) enm.textContent=pendMonthsCount;
+  // also keep old feeStatus in sync for dashboard
+  STUDENTS.forEach(function(s) {
+    var paid = 0; MONTHS.forEach(function(_,mi){ if(getMonthFee(s.id,year,mi).status==='Paid') paid++; });
+    s.feeStatus = paid===12 ? 'Paid' : paid>0 ? 'Partial' : 'Unpaid';
+  });
+
+  if (!rows.length) {
+    wrapper.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-secondary)"><i class="fas fa-users" style="font-size:40px;opacity:0.2;display:block;margin-bottom:16px"></i>No students yet.</div>';
+    return;
+  }
+
+  if (mode === 'single') {
+    // ── Single Month View ──
+    var html = '<table class="table-custom"><thead><tr>' +
+      '<th>Student</th><th>Course</th><th>Monthly Fee</th>' +
+      '<th>' + MONTHS_FULL[selMonth] + ' ' + year + '</th>' +
+      '<th>Note</th>' +
+      (isReadonly ? '' : '<th>Actions</th>') +
+      '</tr></thead><tbody>';
+    rows.forEach(function(s) {
+      var rec = getMonthFee(s.id, year, selMonth);
+      var sc  = rec.status==='Paid'?'badge-success':rec.status==='Waived'?'badge-warning':'badge-danger';
+      var act = isReadonly ? '' : '<td><div style="display:flex;gap:6px">' +
+        '<button class="btn-secondary-custom btn-sm-custom" onclick="openMFM(' + s.id + ',' + selMonth + ',\'' + year + '\')" style="font-size:11px"><i class="fas fa-edit me-1"></i>Edit</button>' +
+        '<button class="btn-primary-custom btn-sm-custom" onclick="showReceipt(' + s.id + ')" style="font-size:11px"><i class="fas fa-receipt me-1"></i>Receipt</button>' +
+        '</div></td>';
+      html += '<tr>' +
+        '<td><div style="font-weight:600;font-size:13px">' + s.name + '</div><div style="font-size:11px;color:var(--text-secondary)">' + s.email + '</div></td>' +
+        '<td><span class="badge-custom badge-primary">' + s.course + '</span></td>' +
+        '<td style="font-weight:600">Rs.' + s.fee.toLocaleString() + '</td>' +
+        '<td><span class="badge-custom ' + sc + '">' + rec.status + '</span></td>' +
+        '<td style="font-size:12px;color:var(--text-secondary);max-width:140px">' + (rec.note||'—') + '</td>' +
+        act + '</tr>';
+    });
+    html += '</tbody></table>';
+    wrapper.innerHTML = html;
+  } else {
+    // ── Monthly Grid View ──
+    var html = '<div style="overflow-x:auto"><table class="table-custom" style="min-width:900px"><thead><tr>' +
+      '<th style="min-width:140px">Student</th><th style="min-width:100px">Course / Fee</th>';
+    MONTHS.forEach(function(m) { html += '<th style="text-align:center;min-width:56px">' + m + '</th>'; });
+    html += '<th style="text-align:center">Paid</th></tr></thead><tbody>';
+
+    rows.forEach(function(s) {
+      var paidCount = 0;
+      html += '<tr><td><div style="font-weight:600;font-size:13px">' + s.name + '</div>' +
+        (isReadonly?'':'<div style="font-size:10px;color:var(--text-secondary)">' + s.email + '</div>') + '</td>' +
+        '<td><span class="badge-custom badge-primary" style="font-size:10px">' + s.course + '</span>' +
+        '<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">Rs.' + s.fee.toLocaleString() + '/mo</div></td>';
+      MONTHS.forEach(function(_, mi) {
+        var rec = getMonthFee(s.id, year, mi);
+        if (rec.status==='Paid') paidCount++;
+        var bg  = rec.status==='Paid'   ? 'background:rgba(67,217,173,0.2);border-color:rgba(67,217,173,0.5);color:#43D9AD'
+                : rec.status==='Waived' ? 'background:rgba(255,209,102,0.15);border-color:rgba(255,209,102,0.4);color:#FFD166'
+                :                         'background:rgba(255,101,132,0.1);border-color:rgba(255,101,132,0.3);color:#FF6584';
+        var icon = rec.status==='Paid' ? '✓' : rec.status==='Waived' ? '~' : '✗';
+        var click = isReadonly ? '' : ' onclick="openMFM(' + s.id + ',' + mi + ',\'' + year + '\')" style="cursor:pointer"';
+        var noteTitle = rec.note ? ' title="' + rec.note.replace(/"/g,'&quot;') + '"' : '';
+        html += '<td style="text-align:center;padding:6px"' + noteTitle + '>' +
+          '<div' + click + ' style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:28px;border-radius:6px;border:1px solid;font-size:12px;font-weight:700;transition:all 0.2s;' + bg + '">' + icon + '</div></td>';
+      });
+      var pctColor = paidCount===12?'var(--accent2)':paidCount>0?'var(--gold)':'var(--accent)';
+      html += '<td style="text-align:center"><span style="font-weight:700;font-size:13px;color:' + pctColor + '">' + paidCount + '/12</span></td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    wrapper.innerHTML = html;
+  }
+}
+
+// ── Modal for editing a single month ──
+function openMFM(sid, month, year) {
+  var s = STUDENTS.find(function(x){return x.id===parseInt(sid);}); if(!s) return;
+  _mfm = { sid: parseInt(sid), year: String(year), month: parseInt(month) };
+  var rec = getMonthFee(sid, year, month);
+  document.getElementById('mfm-title').textContent = s.name + ' — ' + MONTHS_FULL[month] + ' ' + year;
+  document.getElementById('mfm-sub').textContent   = 'Monthly fee: Rs.' + s.fee.toLocaleString();
+  document.getElementById('mfm-status').value = rec.status;
+  document.getElementById('mfm-note').value   = rec.note || '';
+  openModal('month-fee-modal');
+}
+
+function saveMFM() {
+  var status = document.getElementById('mfm-status').value;
+  var note   = document.getElementById('mfm-note').value.trim();
+  var rec = getMonthFee(_mfm.sid, _mfm.year, _mfm.month);
+  rec.status = status; rec.note = note;
+  closeModal('month-fee-modal');
+  renderFeesTable(); renderDashboardStats(); saveData();
+  showToast(MONTHS_FULL[_mfm.month] + ' fee marked as ' + status + '!', 'success');
+}
+
+function toggleFeeStatus(id) {
+  // Legacy — quick toggle for current month from other parts of the app
+  id = parseInt(id);
+  var s = STUDENTS.find(function(x){return x.id===id;}); if(!s) return;
+  var year  = new Date().getFullYear().toString();
+  var month = new Date().getMonth();
+  var rec   = getMonthFee(id, year, month);
+  rec.status = rec.status==='Paid' ? 'Unpaid' : 'Paid';
+  s.feeStatus = rec.status;
+  renderFeesTable(); renderDashboardStats(); saveData();
+  showToast('Fee status updated!','success');
+}
+
+function showReceipt(id) {
+  id = parseInt(id);
+  var s = STUDENTS.find(function(x) { return x.id===id; }); if (!s) return;
+  document.getElementById('receipt-name').textContent   = s.name;
+  document.getElementById('receipt-course').textContent = s.course;
+  document.getElementById('receipt-amount').textContent = 'Rs.' + s.fee.toLocaleString();
+  document.getElementById('receipt-status').textContent = s.feeStatus;
+  document.getElementById('receipt-status').className   = 'badge-custom ' + (s.feeStatus==='Paid'?'badge-success':'badge-danger');
+  openModal('fee-receipt-modal');
+}
+
+function _downloadHTML(htmlContent, filename) {
+  var blob = new Blob([htmlContent], {type:'text/html;charset=utf-8'});
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href     = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+function printReceipt() {
+  var name   = document.getElementById('receipt-name').textContent;
+  var course = document.getElementById('receipt-course').textContent;
+  var amount = document.getElementById('receipt-amount').textContent;
+  var status = document.getElementById('receipt-status').textContent;
+  var rNo    = 'FLD-' + Math.floor(Math.random()*9000+1000);
+  var date   = new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+  var isPaid = status === 'Paid';
+  var sc     = isPaid
+    ? 'background:#d4f7ee;color:#1a7a5e;border:1.5px solid #43D9AD;'
+    : 'background:#fde8ed;color:#b01f3f;border:1.5px solid #FF6584;';
+  var content = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Fee Receipt - ' + name + '</title>'
+    + '<style>'
+    + '*{margin:0;padding:0;box-sizing:border-box}'
+    + 'body{font-family:Arial,sans-serif;background:#f4f4fb;padding:40px 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    + '@media print{body{background:#fff;padding:0}@page{size:A4;margin:15mm}}'
+    + '.card{background:#fff;border-radius:14px;overflow:hidden;max-width:500px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.12)}'
+    + '.hdr{background:#6C63FF;background:linear-gradient(135deg,#6C63FF,#4C46B6);color:#fff;padding:28px 32px;text-align:center}'
+    + '.hdr .top{font-size:10px;letter-spacing:3px;opacity:.75;text-transform:uppercase;margin-bottom:6px}'
+    + '.hdr h1{font-size:17px;font-weight:800;line-height:1.3}'
+    + '.hdr .tag{display:inline-block;background:rgba(255,255,255,.2);padding:3px 14px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:10px}'
+    + '.body{padding:24px 32px}'
+    + '.meta{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:2px dashed #e8e8f0;margin-bottom:18px}'
+    + '.meta .ml{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}'
+    + '.meta .mv{font-size:13px;font-weight:700;color:#333}'
+    + '.row{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:7px;margin-bottom:5px}'
+    + '.row:nth-child(odd){background:#f8f8ff}'
+    + '.rl{font-size:12px;color:#777}'
+    + '.rv{font-size:13px;font-weight:700;color:#1a1a2e}'
+    + '.amt{background:linear-gradient(135deg,#f0eeff,#e8e5ff);border:2px solid #6C63FF;border-radius:10px;padding:16px;text-align:center;margin:18px 0}'
+    + '.aml{font-size:10px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}'
+    + '.amv{font-size:26px;font-weight:800;color:#4C46B6}'
+    + '.note{font-size:10px;color:#bbb;text-align:center;margin-top:14px}'
+    + '.ftr{background:#6C63FF;color:#fff;padding:12px 32px;text-align:center;font-size:10px;line-height:1.7}'
+    + '</style></head><body>'
+    + '<div class="card">'
+    +   '<div class="hdr"><div class="top">Official Receipt</div><h1>' + INST_NAME + '</h1><div class="tag">Fee Receipt</div></div>'
+    +   '<div class="body">'
+    +     '<div class="meta">'
+    +       '<div><div class="ml">Receipt No.</div><div class="mv">' + rNo + '</div></div>'
+    +       '<div style="text-align:right"><div class="ml">Issue Date</div><div class="mv">' + date + '</div></div>'
+    +     '</div>'
+    +     '<div class="row"><span class="rl">Student Name</span><span class="rv">' + name + '</span></div>'
+    +     '<div class="row"><span class="rl">Course</span><span class="rv">' + course + '</span></div>'
+    +     '<div class="row"><span class="rl">Payment Type</span><span class="rv">Monthly Fee</span></div>'
+    +     '<div class="row"><span class="rl">Status</span><span class="rv"><span style="' + sc + 'padding:3px 11px;border-radius:20px;font-size:11px">' + status + '</span></span></div>'
+    +     '<div class="amt"><div class="aml">Total Amount</div><div class="amv">' + amount + '</div></div>'
+    +     '<div class="note">This is a computer-generated receipt. No signature required.</div>'
+    +   '</div>'
+    +   '<div class="ftr"><strong>' + INST_NAME + '</strong><br>+92 321 2820152 | Karachi, Pakistan</div>'
+    + '</div>'
+    + '</body></html>';
+  _downloadHTML(content, 'Fee_Receipt_' + name.replace(/\s+/g,'_') + '.html');
+  closeModal('fee-receipt-modal');
+  showToast('Receipt downloaded successfully!', 'success');
+}
+
+
+// ═══════════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════════
+function renderResults() {
+  var grid = document.getElementById('results-grid'); if (!grid) return;
+  var role = currentUser ? currentUser.role : 'admin';
+
+  // ── STUDENT: only their own result ──
+  if (role === 'student') {
+    var me = STUDENTS.find(function(s){ return s.email === currentUser.email; });
+    if (!me || !me.marks) {
+      grid.innerHTML = '<div class="col-12" style="text-align:center;padding:60px;color:var(--text-secondary)"><i class="fas fa-clipboard" style="font-size:40px;opacity:0.3;display:block;margin-bottom:12px"></i>No results yet. Complete a quiz to see your marksheet here.</div>';
+      return;
+    }
+    grid.innerHTML = _makeResultCard(me, 'student');
+    return;
+  }
+
+  // ── ADMIN/TEACHER: group by class ──
+  // Teacher sees only students from their own assigned class (match by name in TEACHERS list)
+  var teacherClass = null;
+  if (role === 'teacher') {
+    var tRec = TEACHERS.find(function(t){ return t.email === currentUser.email; });
+    if (tRec && tRec.subject) teacherClass = tRec.subject;
+  }
+
+  var allWithResults = STUDENTS.filter(function(s){ return s.marks > 0; });
+  if (teacherClass) allWithResults = allWithResults.filter(function(s){ return s.course === teacherClass; });
+
+  if (!allWithResults.length) {
+    grid.innerHTML = '<div class="col-12" style="text-align:center;padding:60px;color:var(--text-secondary)"><i class="fas fa-clipboard" style="font-size:40px;opacity:0.3;display:block;margin-bottom:12px"></i>No results yet.</div>';
+    return;
+  }
+
+  // Group by class
+  var byClass = {};
+  allWithResults.forEach(function(s){
+    var cls = s.course || 'General';
+    if (!byClass[cls]) byClass[cls] = [];
+    byClass[cls].push(s);
+  });
+
+  var html = '';
+  Object.keys(byClass).forEach(function(cls){
+    var studs = byClass[cls];
+    html += '<div class="col-12" style="margin-bottom:8px;margin-top:8px">' +
+      '<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card2);border-radius:10px;border:1px solid var(--border)">' +
+        '<i class="fas fa-users" style="color:var(--primary)"></i>' +
+        '<span style="font-weight:700;font-size:14px">' + escHtml(cls) + '</span>' +
+        '<span class="badge-custom badge-primary" style="font-size:10px">' + studs.length + ' result' + (studs.length!==1?'s':'') + '</span>' +
+      '</div></div>';
+    studs.forEach(function(s){
+      html += _makeResultCard(s, 'admin');
+    });
+  });
+
+  grid.innerHTML = html;
+}
+
+function _makeResultCard(s, role) {
+  var pct   = s.marks;
+  var grade = pct>=90?'A':pct>=75?'B':pct>=60?'C':'F';
+  var gc    = grade==='A'?'grade-A':grade==='B'?'grade-B':'grade-C';
+  var gClr  = grade==='A'?'var(--accent2)':grade==='B'?'var(--primary-light)':'var(--gold)';
+  var mcqPct70  = s.mcqPct !== undefined ? Math.round(s.mcqPct * 0.70) : null;
+  var asgnSc    = getStudentAssignmentMarks(s.email);
+  var asgn30    = asgnSc !== null ? Math.round(asgnSc * 0.30) : null;
+  var expBtn = role==='admin'
+    ? '<button class="btn-secondary-custom w-100 mt-3" onclick="exportMarksheetFor(' + s.id + ')"><i class="fas fa-download me-2"></i>Export Marksheet</button>'
+    : '<div style="margin-top:12px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px dashed var(--border);font-size:11px;color:var(--text-secondary);text-align:center"><i class="fas fa-check-circle me-1" style="color:var(--accent2)"></i>Quiz Completed</div>';
+  var breakdown = (mcqPct70 !== null)
+    ? '<div style="margin-top:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:11px">' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="color:var(--text-secondary)">MCQ (70%)</span><span style="font-weight:700;color:var(--primary-light)">' + mcqPct70 + ' pts</span></div>' +
+        '<div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Assignment (30%)</span><span style="font-weight:700;color:' + (asgn30!==null?'var(--accent2)':'var(--text-secondary)') + '">' + (asgn30!==null ? asgn30+' pts' : 'Not graded') + '</span></div>' +
+      '</div>'
+    : '';
+  return '<div class="col-xl-4 col-md-6"><div class="marksheet">' +
+    '<div class="marksheet-header">' +
+      '<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:8px">' + INST_SHORT + '</div>' +
+      '<div class="grade-circle ' + gc + '">' + grade + '</div>' +
+      '<div style="font-size:18px;font-weight:700;margin-top:12px">' + escHtml(s.name) + '</div>' +
+      '<div style="font-size:13px;color:var(--text-secondary)">' + escHtml(s.course||'') + '</div>' +
+    '</div>' +
+    '<div style="padding:20px">' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">' +
+        '<div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:800;font-family:Syne,sans-serif">' + pct + '</div><div style="font-size:11px;color:var(--text-secondary)">Final Score</div></div>' +
+        '<div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:800;font-family:Syne,sans-serif;color:' + gClr + '">' + grade + '</div><div style="font-size:11px;color:var(--text-secondary)">Grade</div></div>' +
+      '</div>' +
+      '<div class="progress-bar-custom mb-2"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:4px"><span>Score</span><span>' + pct + '%</span></div>' +
+      breakdown +
+      expBtn +
+    '</div></div></div>';
+}
+
+function exportMarksheet() {
+  var grade = document.getElementById('result-grade-circle').textContent.trim();
+  var pct   = parseInt(document.getElementById('result-percentage').textContent) || 0;
+  closeModal('quiz-result-modal');
+  var mcqPct = activeQuiz._lastMcqPct !== undefined ? activeQuiz._lastMcqPct : pct;
+  var asgnScore = currentUser ? getStudentAssignmentMarks(currentUser.email) : null;
+  generateMarksheetPDF(currentUser.name, activeQuiz.subject||'General', pct, grade, mcqPct, asgnScore);
+}
+
+function exportMarksheetFor(studentId) {
+  studentId = parseInt(studentId);
+  var s = STUDENTS.find(function(x) { return x.id===studentId; }); if (!s) return;
+  var grade = s.marks>=90?'A':s.marks>=75?'B':s.marks>=60?'C':'F';
+  var asgnScore = getStudentAssignmentMarks(s.email);
+  generateMarksheetPDF(s.name, s.course, s.marks, grade, s.mcqPct, asgnScore);
+}
+
+function generateMarksheetPDF(name, course, marks, grade, mcqPct, asgnScore) {
+  var date   = new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+  var pct    = marks;
+  var remark = pct>=90?'Outstanding Performance!':pct>=75?'Good Performance — Well done!':pct>=60?'Satisfactory — Keep improving!':'Needs Improvement — Work harder!';
+  var gMap   = {A:['#43D9AD','#d4f7ee','#43D9AD'],B:['#6C63FF','#eeecff','#6C63FF'],C:['#e6a800','#fff8e1','#FFD166'],F:['#FF6584','#fde8ed','#FF6584']};
+  var gc     = gMap[grade] || gMap['F'];
+  var mcqScore70  = mcqPct !== undefined ? Math.round(mcqPct * 0.70) : Math.round(pct * 0.70);
+  var asgnScore30 = asgnScore !== null && asgnScore !== undefined ? Math.round(asgnScore * 0.30) : null;
+  var hasAsgn = asgnScore30 !== null;
+  var breakdownRows = '<div class="row"><span class="rl">MCQ Score (70%)</span><span class="rv">' + mcqScore70 + ' / 70</span></div>' +
+    '<div class="row"><span class="rl">Assignment Score (30%)</span><span class="rv">' + (hasAsgn ? asgnScore30 + ' / 30' : 'Not graded') + '</span></div>';
+  var content = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Marksheet - ' + name + '</title>'
+    + '<style>'
+    + '*{margin:0;padding:0;box-sizing:border-box}'
+    + 'body{font-family:Arial,sans-serif;background:#f4f4fb;padding:40px 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    + '@media print{body{background:#fff;padding:0}@page{size:A4;margin:14mm}}'
+    + '.card{background:#fff;border-radius:14px;overflow:hidden;max-width:520px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.12)}'
+    + '.hdr{background:linear-gradient(135deg,#6C63FF,#FF6584);color:#fff;padding:28px 36px 22px;text-align:center}'
+    + '.hdr .top{font-size:10px;letter-spacing:3px;opacity:.75;text-transform:uppercase;margin-bottom:6px}'
+    + '.hdr h1{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:2px}'
+    + '.hdr .sub{font-size:11px;opacity:.8}'
+    + '.hdr .yr{font-size:10px;opacity:.6;margin-top:3px;letter-spacing:1px}'
+    + '.gsec{display:flex;align-items:center;justify-content:center;gap:22px;padding:24px 36px;border-bottom:1px solid #eee}'
+    + '.gc{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;border:3px solid;flex-shrink:0}'
+    + '.si .sn{font-size:19px;font-weight:800;color:#1a1a2e}'
+    + '.si .sc{font-size:13px;color:#888;margin-top:2px}'
+    + '.si .si2{font-size:10px;color:#bbb;margin-top:2px;letter-spacing:1px;text-transform:uppercase}'
+    + '.body{padding:22px 36px}'
+    + '.scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}'
+    + '.sb{background:#f8f8ff;border-radius:9px;padding:13px;text-align:center;border:1px solid #eee}'
+    + '.sv{font-size:20px;font-weight:800;color:#1a1a2e}'
+    + '.sl{font-size:9px;color:#aaa;margin-top:2px;text-transform:uppercase;letter-spacing:1px}'
+    + '.bar{background:#eee;border-radius:20px;height:9px;margin-bottom:18px;overflow:hidden}'
+    + '.bf{height:100%;border-radius:20px}'
+    + '.row{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:7px;margin-bottom:4px}'
+    + '.row:nth-child(odd){background:#f8f8ff}'
+    + '.rl{font-size:12px;color:#777}'
+    + '.rv{font-size:13px;font-weight:700;color:#1a1a2e}'
+    + '.bktitle{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin:16px 0 6px;padding:0 13px}'
+    + '.rmk{border-radius:9px;padding:12px 18px;text-align:center;font-weight:700;font-size:13px;margin:18px 0}'
+    + '.sigs{display:flex;justify-content:space-around;margin-top:22px;padding-top:18px;border-top:1px dashed #ddd}'
+    + '.sig .line{width:90px;border-top:1.5px solid #ccc;margin:0 auto 5px}'
+    + '.sig .lbl{font-size:9px;color:#aaa;text-transform:uppercase;letter-spacing:1px;text-align:center}'
+    + '.ftr{background:#6C63FF;color:#fff;padding:12px 36px;text-align:center;font-size:10px;line-height:1.7}'
+    + '</style></head><body>'
+    + '<div class="card">'
+    +   '<div class="hdr"><div class="top">Official Document</div><h1>' + name + '</h1><div class="sub">Student Marksheet — ' + course + '</div><div class="yr">Academic Year 2024&ndash;2025</div></div>'
+    +   '<div class="gsec">'
+    +     '<div class="gc" style="background:' + gc[1] + ';border-color:' + gc[0] + ';color:' + gc[0] + '">' + grade + '</div>'
+    +     '<div class="si"><div class="sn">' + name + '</div><div class="sc">' + course + '</div><div class="si2">' + INST_SHORT + '</div></div>'
+    +   '</div>'
+    +   '<div class="body">'
+    +     '<div class="scores">'
+    +       '<div class="sb"><div class="sv">' + (mcqPct !== undefined ? mcqPct : pct) + '%</div><div class="sl">MCQ Score</div></div>'
+    +       '<div class="sb"><div class="sv">' + (hasAsgn ? asgnScore : '—') + '</div><div class="sl">Asgn. (/30)</div></div>'
+    +       '<div class="sb" style="border-color:' + gc[0] + '"><div class="sv" style="color:' + gc[0] + '">' + pct + '%</div><div class="sl">Final Score</div></div>'
+    +     '</div>'
+    +     '<div class="bar"><div class="bf" style="width:' + pct + '%;background:' + gc[0] + '"></div></div>'
+    +     '<div class="row"><span class="rl">Student Name</span><span class="rv">' + name + '</span></div>'
+    +     '<div class="row"><span class="rl">Course</span><span class="rv">' + course + '</span></div>'
+    +     '<div class="row"><span class="rl">Final Score</span><span class="rv">' + pct + '%</span></div>'
+    +     '<div class="row"><span class="rl">Final Grade</span><span class="rv" style="color:' + gc[0] + '">' + grade + '</span></div>'
+    +     '<div class="row"><span class="rl">Issue Date</span><span class="rv">' + date + '</span></div>'
+    +     '<div class="bktitle">Score Breakdown</div>'
+    +     breakdownRows
+    +     '<div class="rmk" style="background:' + gc[1] + ';color:' + gc[0] + ';border:1.5px solid ' + gc[0] + '">' + remark + '</div>'
+    +     '<div class="sigs"><div class="sig"><div class="line"></div><div class="lbl">Class Teacher</div></div><div class="sig"><div class="line"></div><div class="lbl">Principal</div></div></div>'
+    +   '</div>'
+    +   '<div class="ftr"><strong>' + INST_NAME + '</strong><br>+92 321 2820152 | Karachi, Pakistan</div>'
+    + '</div>'
+    + '</body></html>';
+  _downloadHTML(content, 'Marksheet_' + name.replace(/\s+/g,'_') + '.html');
+  showToast('Marksheet downloaded successfully!', 'success');
+}
+
+
+// ═══════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════════
+function renderNotifications() {
+  var list = document.getElementById('notifications-list'); if (!list) return;
+  if (!notifData.length) {
+    list.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-secondary)"><i class="fas fa-bell-slash" style="font-size:36px;opacity:0.3;display:block;margin-bottom:12px"></i>No notifications</div>';
+    return;
+  }
+  list.innerHTML = notifData.map(function(n) {
+    return '<div class="notif-item ' + (n.read?'notif-read':'notif-unread') + '" onclick="markRead(' + n.id + ')">' +
+      '<div style="width:36px;height:36px;min-width:36px;border-radius:10px;background:rgba(108,99,255,0.1);display:flex;align-items:center;justify-content:center;color:' + (n.color||'var(--primary)') + '"><i class="' + n.icon + '"></i></div>' +
+      '<div class="flex-fill"><div style="font-weight:600;font-size:13px;margin-bottom:2px">' + n.title + '</div><div style="font-size:12px;color:var(--text-secondary)">' + n.msg + '</div><div style="font-size:11px;color:var(--text-secondary);margin-top:4px">' + n.time + '</div></div>' +
+      '<div class="notif-dot"></div></div>';
+  }).join('');
+}
+function markRead(id) { var n=notifData.find(function(x){return x.id===id;}); if(n) n.read=true; renderNotifications(); }
+function markAllRead() { notifData.forEach(function(n){n.read=true;}); renderNotifications(); showToast('All marked as read','info'); }
+
+// ═══════════════════════════════════════════════════════
+// QUIZ PAGE
+// ═══════════════════════════════════════════════════════
+function renderQuizPage() {
+  var role = currentUser ? currentUser.role : 'admin';
+  var addBtn    = document.getElementById('add-q-btn');
+  var bldCol    = document.getElementById('quiz-builder-col');
+  var takeCol   = document.getElementById('quiz-take-col');
+  var subjRow   = document.getElementById('quiz-subject-row');
+  var stuList   = document.getElementById('student-quiz-list');
+  var adminCtrl = document.getElementById('admin-quiz-controls');
+  var title     = document.getElementById('quiz-page-title');
+  var sub       = document.getElementById('quiz-page-sub');
+  // Dynamically populate subject select for teacher/admin start quiz panel
+  var sel = document.getElementById('quiz-subject-select');
+  if (sel) {
+    // Build subjects from enrolled course names + fixed defaults
+    var courses = ['MS Word','MS Excel','PowerPoint','Full Office Suite'];
+    STUDENTS.forEach(function(s){ if(s.course && courses.indexOf(s.course)===-1) courses.push(s.course); });
+    sel.innerHTML = courses.map(function(s){ return '<option>' + s + '</option>'; }).join('');
+  }
+  if (role === 'student') {
+    if(addBtn)    addBtn.style.display    = 'none';
+    if(bldCol)    bldCol.style.display    = 'none';
+    if(subjRow)   subjRow.style.display   = 'none';
+    if(adminCtrl) adminCtrl.style.display = 'none';
+    if(stuList)   stuList.style.display   = 'block';
+    if(takeCol)   takeCol.className       = 'col-xl-12';
+    if(title)     title.textContent       = 'My Quizzes';
+    if(sub)       sub.textContent         = 'Complete each quiz once. Results are saved automatically.';
+    renderStudentQuizList();
+  } else {
+    if(addBtn)    addBtn.style.display    = '';
+    if(bldCol)    bldCol.style.display    = '';
+    if(subjRow)   subjRow.style.display   = '';
+    if(adminCtrl) adminCtrl.style.display = 'block';
+    if(stuList)   stuList.style.display   = 'none';
+    if(takeCol)   takeCol.className       = 'col-xl-5';
+    if(title)     title.textContent       = 'Quiz Builder';
+    if(sub)       sub.textContent         = 'Create and manage quizzes for all subjects';
+    renderQuestions();
+  }
+  renderAttemptHistory();
+}
+
+function renderStudentQuizList() {
+  var container = document.getElementById('student-quiz-list'); if (!container) return;
+  var iconMap  = {'MS Word':'fas fa-file-word','MS Excel':'fas fa-file-excel','PowerPoint':'fas fa-file-powerpoint'};
+  var colorMap = {'MS Word':'#6C63FF','MS Excel':'#43D9AD','PowerPoint':'#FF6584'};
+
+  // Filter attempt history to this student only
+  var myEmail = currentUser ? currentUser.email : '';
+  var myHistory = attemptHistory.filter(function(a){ return !a.studentEmail || a.studentEmail === myEmail; });
+  var completed = {};
+  myHistory.forEach(function(a) { completed[a.subject] = a; });
+
+  // Get student's enrolled course — only show quiz for that course
+  var stu = STUDENTS.find(function(s){ return s.email === currentUser.email; });
+  var myClass = stu ? stu.course : '';
+
+  var html = '';
+  Object.keys(quizQuestions).forEach(function(subj) {
+    var qs = quizQuestions[subj] || []; if (!qs.length) return;
+    // Only show quiz that matches student's class
+    if (myClass && subj !== myClass) return;
+    var done  = completed[subj];
+    var icon  = iconMap[subj]  || 'fas fa-question-circle';
+    var color = colorMap[subj] || '#6C63FF';
+    var safe  = subj.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    if (done) {
+      var gc = done.grade==='A'?'grade-A':done.grade==='B'?'grade-B':'grade-C';
+      html += '<div style="background:var(--bg-card2);border:1.5px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;opacity:0.85">' +
+        '<div style="width:48px;height:48px;border-radius:12px;background:rgba(67,217,173,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent2)"><i class="' + icon + '"></i></div>' +
+        '<div style="flex:1"><div style="font-weight:700;font-size:15px">' + subj + '</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">' + qs.length + ' questions</div><div style="font-size:12px;color:var(--accent2);margin-top:6px"><i class="fas fa-check-circle me-1"></i>Completed — ' + done.score + '/' + done.total + ' (' + done.pct + '%)</div></div>' +
+        '<div class="grade-circle ' + gc + '" style="width:44px;height:44px;font-size:17px">' + done.grade + '</div></div>';
+    } else {
+      html += '<div style="background:linear-gradient(135deg,rgba(108,99,255,0.08),rgba(108,99,255,0.02));border:1.5px solid rgba(108,99,255,0.25);border-radius:14px;padding:20px;margin-bottom:12px;cursor:pointer" onclick="startQuizForSubject(\'' + safe + '\')">' +
+        '<div style="display:flex;align-items:center;gap:16px">' +
+          '<div style="width:48px;height:48px;border-radius:12px;background:rgba(108,99,255,0.12);display:flex;align-items:center;justify-content:center;font-size:22px;color:' + color + '"><i class="' + icon + '"></i></div>' +
+          '<div style="flex:1"><div style="font-weight:700;font-size:15px">' + subj + '</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">' + qs.length + ' questions</div><div style="font-size:12px;color:var(--primary-light);margin-top:6px"><i class="fas fa-play-circle me-1"></i>Ready to take</div></div>' +
+          '<button class="btn-primary-custom" style="padding:10px 20px"><i class="fas fa-play me-1"></i>Start</button>' +
+        '</div></div>';
+    }
+  });
+  if (!html) html = '<div style="text-align:center;padding:60px;color:var(--text-secondary)"><i class="fas fa-hourglass-half" style="font-size:40px;opacity:0.3;display:block;margin-bottom:16px"></i><div style="font-size:15px;font-weight:600">No quizzes available yet</div><div style="font-size:12px;margin-top:6px;opacity:0.7">No quizzes published for <strong>' + (myClass || 'your class') + '</strong> yet. Check back soon!</div></div>';
+  container.innerHTML = html;
+}
+
+function startQuizForSubject(subj) {
+  // Students can only take quiz for their enrolled course
+  if (currentUser && currentUser.role === 'student') {
+    var stu = STUDENTS.find(function(s){ return s.email === currentUser.email; });
+    var myClass = stu ? stu.course : '';
+    if (myClass && subj !== myClass) { showToast('This quiz is not for your class (' + myClass + ').', 'danger'); return; }
+  }
+  var done = attemptHistory.find(function(a) { return a.subject===subj; });
+  if (done) { showToast('You already completed the ' + subj + ' quiz.','info'); return; }
+  var qs = quizQuestions[subj];
+  if (!qs || !qs.length) { showToast('No questions available yet.','danger'); return; }
+  clearInterval(activeQuiz.timer);
+  activeQuiz = { questions:qs.slice(), current:0, answers:[], timer:null, timeLeft:30, timePerQ:30, subject:subj };
+  document.querySelectorAll('.page-content').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+  var page = document.getElementById('page-quiz-active'); if (page) page.classList.add('active');
+  document.getElementById('topbar-title').textContent = subj + ' Quiz';
+  renderQuestion();
+}
+
+function setSubject(subj) {
+  if (currentUser && currentUser.role==='student') return;
+  currentSubject = subj;
+  var t = document.getElementById('quiz-builder-title'); if(t) t.textContent = 'Questions — ' + subj;
+  var l = document.getElementById('modal-subject-label'); if(l) l.textContent = subj;
+  renderQuestions();
+}
+
+function switchQuizTab(tab, btn) {
+  document.querySelectorAll('.tab-content-custom').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.custom-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('quiz-tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderQuestions() {
+  var list = document.getElementById('questions-list');
+  var noQ  = document.getElementById('no-questions'); if (!list) return;
+  var qs   = quizQuestions[currentSubject] || [];
+  if (!qs.length) { list.innerHTML=''; if(noQ) noQ.style.display='block'; return; }
+  if (noQ) noQ.style.display = 'none';
+  list.innerHTML = qs.map(function(q,i) {
+    var opts = q.options.map(function(opt,oi) {
+      var bg  = opt===q.answer ? 'rgba(67,217,173,0.12)' : 'rgba(255,255,255,0.04)';
+      var bdr = opt===q.answer ? 'rgba(67,217,173,0.3)'  : 'var(--border)';
+      return '<div style="padding:6px 10px;border-radius:6px;font-size:12px;background:' + bg + ';border:1px solid ' + bdr + '">' + ['A','B','C','D'][oi] + '. ' + opt + (opt===q.answer ? ' ✓' : '') + '</div>';
+    }).join('');
+    return '<div class="quiz-question-card">' +
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">' +
+        '<div style="flex:1"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">Q' + (i+1) + '</div><div style="font-weight:600;font-size:14px;margin-bottom:10px">' + q.question + '</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' + opts + '</div></div>' +
+        '<button onclick="deleteQuestion(' + i + ')" style="background:rgba(255,101,132,0.1);border:1px solid rgba(255,101,132,0.2);border-radius:6px;padding:4px 8px;color:var(--accent);cursor:pointer;font-size:11px"><i class="fas fa-trash"></i></button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function saveQuestion() {
+  if (currentUser && currentUser.role==='student') return;
+  var text = document.getElementById('q-text').value.trim();
+  var a    = document.getElementById('q-a').value.trim();
+  var b    = document.getElementById('q-b').value.trim();
+  var c    = document.getElementById('q-c').value.trim();
+  var d    = document.getElementById('q-d').value.trim();
+  var corr = parseInt(document.getElementById('q-correct').value);
+  if (!text||!a||!b||!c||!d) { showToast('Please fill all fields.','danger'); return; }
+  var opts = [a,b,c,d];
+  if (!quizQuestions[currentSubject]) quizQuestions[currentSubject] = [];
+  quizQuestions[currentSubject].push({ question:text, options:opts, answer:opts[corr] });
+  closeModal('add-question-modal');
+  ['q-text','q-a','q-b','q-c','q-d'].forEach(function(id) { document.getElementById(id).value=''; });
+  renderQuestions(); saveData(); showToast('Question added!','success');
+}
+
+function deleteQuestion(idx) {
+  _customConfirm('Delete Question', 'Remove this question from the quiz?', function() {
+    quizQuestions[currentSubject].splice(idx,1); renderQuestions(); saveData();
+  });
+}
+
+function loadSampleJSON() {
+  document.getElementById('json-input').value = JSON.stringify([
+    {question:'What is MS Word?',options:['Word Processor','Game','OS','Browser'],answer:'Word Processor'},
+    {question:'Ctrl+B in MS Word does?',options:['Bold','Italic','Underline','Copy'],answer:'Bold'}
+  ],null,2);
+}
+
+function parseJSON() {
+  var raw = document.getElementById('json-input').value.trim();
+  var preview = document.getElementById('json-preview');
+  if (!raw) { showToast('Please paste JSON first.','danger'); return; }
+  var data;
+  try { data = JSON.parse(raw); } catch(e) { showToast('Invalid JSON: ' + e.message,'danger'); return; }
+  if (!Array.isArray(data)) { showToast('JSON must be an array.','danger'); return; }
+  var valid = data.filter(function(q) { return q.question && Array.isArray(q.options) && q.options.length>=2 && q.answer; });
+  if (!valid.length) { showToast('No valid questions found.','danger'); return; }
+  _pendingJSON = valid;
+  var prev = '<div style="background:rgba(67,217,173,0.08);border:1px solid rgba(67,217,173,0.2);border-radius:10px;padding:14px;margin-top:12px"><div style="color:var(--accent2);font-weight:600;margin-bottom:8px">Found ' + valid.length + ' valid questions</div>';
+  valid.slice(0,2).forEach(function(q) { prev += '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px">• ' + q.question + '</div>'; });
+  prev += '<button class="btn-primary-custom w-100 mt-3" onclick="importPendingQuestions()">Import All ' + valid.length + ' Questions</button></div>';
+  preview.innerHTML = prev;
+}
+
+function importPendingQuestions() {
+  if (!_pendingJSON.length) return;
+  if (!quizQuestions[currentSubject]) quizQuestions[currentSubject] = [];
+  _pendingJSON.forEach(function(q) { quizQuestions[currentSubject].push(q); });
+  document.getElementById('json-preview').innerHTML = '';
+  document.getElementById('json-input').value = '';
+  var fb = document.querySelector('.custom-tab-btn'); if(fb) switchQuizTab('manual',fb);
+  renderQuestions(); saveData(); showToast(_pendingJSON.length + ' questions imported!','success');
+  _pendingJSON = [];
+}
+
+function startQuiz() {
+  var subjEl  = document.getElementById('quiz-subject-select');
+  var timerEl = document.getElementById('quiz-timer-select');
+  var subj    = subjEl ? subjEl.value : currentSubject;
+  var timer   = timerEl ? (parseInt(timerEl.value)||30) : 30; if(timer<5) timer=5;
+  var qs      = quizQuestions[subj];
+  if (!qs || !qs.length) { showToast('No questions for ' + subj + '. Add questions first.','danger'); return; }
+  clearInterval(activeQuiz.timer);
+  activeQuiz = { questions:qs.slice(), current:0, answers:[], timer:null, timeLeft:timer, timePerQ:timer, subject:subj };
+  document.querySelectorAll('.page-content').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+  var page = document.getElementById('page-quiz-active'); if(page) page.classList.add('active');
+  document.getElementById('topbar-title').textContent = subj + ' Quiz';
+  renderQuestion();
+}
+
+// ═══════════════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════════════
+function renderQuestion() {
+  var q   = activeQuiz.questions[activeQuiz.current];
+  var tot = activeQuiz.questions.length;
+  var cur = activeQuiz.current;
+  var pb  = document.getElementById('quiz-progress-bar'); if(pb) pb.style.width = Math.round((cur/tot)*100) + '%';
+  var se  = document.getElementById('active-quiz-subject'); if(se) se.textContent = activeQuiz.subject + ' Quiz';
+  var pr  = document.getElementById('active-quiz-progress'); if(pr) pr.textContent = 'Question ' + (cur+1) + ' of ' + tot;
+  var qe  = document.getElementById('quiz-question-text'); if(qe) qe.textContent = q.question;
+  var oe  = document.getElementById('quiz-options');
+  if (oe) oe.innerHTML = q.options.map(function(opt,i) {
+    return '<div class="quiz-option" onclick="selectAnswer(' + i + ')">' +
+      '<div style="width:28px;height:28px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;min-width:28px;color:#fff">' + ['A','B','C','D'][i] + '</div>' +
+      '<div style="flex:1;font-size:14px">' + opt + '</div></div>';
+  }).join('');
+  var nb = document.getElementById('quiz-next-btn'); if(nb) nb.style.display = 'none';
+  activeQuiz.timeLeft = activeQuiz.timePerQ;
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(activeQuiz.timer); updateTimerDisplay();
+  activeQuiz.timer = setInterval(function() {
+    activeQuiz.timeLeft--; updateTimerDisplay();
+    if (activeQuiz.timeLeft <= 0) { clearInterval(activeQuiz.timer); autoAdvance(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  var el = document.getElementById('quiz-timer-display'); if (!el) return;
+  el.textContent = activeQuiz.timeLeft + 's';
+  if (activeQuiz.timeLeft <= 5) el.classList.add('warning'); else el.classList.remove('warning');
+}
+
+function autoAdvance() {
+  if (activeQuiz.answers.length <= activeQuiz.current) activeQuiz.answers.push(-1);
+  showAnswers(); setTimeout(nextQuestion, 1500);
+}
+
+function selectAnswer(idx) {
+  if (activeQuiz.answers.length > activeQuiz.current) return;
+  clearInterval(activeQuiz.timer); activeQuiz.answers.push(idx);
+  showAnswers();
+  var nb = document.getElementById('quiz-next-btn'); if(nb) nb.style.display = 'block';
+}
+
+function showAnswers() {
+  var q   = activeQuiz.questions[activeQuiz.current];
+  var ans = activeQuiz.answers[activeQuiz.current];
+  var c   = document.getElementById('quiz-options'); if (!c) return;
+  c.querySelectorAll('.quiz-option').forEach(function(el,i) {
+    if (q.options[i]===q.answer) { el.style.background='rgba(67,217,173,0.15)'; el.style.borderColor='rgba(67,217,173,0.5)'; }
+    else if (i===ans) { el.style.background='rgba(255,101,132,0.15)'; el.style.borderColor='rgba(255,101,132,0.5)'; }
+    el.style.pointerEvents = 'none';
+  });
+}
+
+function nextQuestion() {
+  activeQuiz.current++;
+  if (activeQuiz.current >= activeQuiz.questions.length) finishQuiz(); else renderQuestion();
+}
+
+function finishQuiz() {
+  clearInterval(activeQuiz.timer);
+  var total   = activeQuiz.questions.length;
+  var correct = 0;
+  activeQuiz.answers.forEach(function(ans,i) {
+    if (ans !== -1 && activeQuiz.questions[i].options[ans] === activeQuiz.questions[i].answer) correct++;
+  });
+  var mcqPct  = Math.round((correct/total)*100);
+  var mcqScore70 = Math.round(mcqPct * 0.70); // 70% weightage
+
+  // Get assignment marks (30% weightage)
+  var asgnScore30 = 0;
+  var asgnRaw = null;
+  if (currentUser) {
+    asgnRaw = getStudentAssignmentMarks(currentUser.email);
+    if (asgnRaw !== null) {
+      asgnScore30 = Math.round(asgnRaw * 0.30); // asgnRaw is already /30 equivalent
+    }
+  }
+  var hasAssignment = asgnRaw !== null;
+  var finalPct = hasAssignment ? Math.min(100, mcqScore70 + asgnScore30) : mcqScore70;
+
+  var grade = finalPct>=90?'A':finalPct>=75?'B':finalPct>=60?'C':'F';
+  var gc    = grade==='A'?'grade-A':grade==='B'?'grade-B':'grade-C';
+  document.getElementById('result-grade-circle').textContent = grade;
+  document.getElementById('result-grade-circle').className   = 'grade-circle ' + gc;
+  document.getElementById('result-score').textContent        = correct + '/' + total;
+  document.getElementById('result-percentage').textContent   = finalPct + '% Score';
+  document.getElementById('result-correct').textContent      = correct;
+  document.getElementById('result-wrong').textContent        = total - correct;
+
+  // Show breakdown in result modal
+  var breakEl = document.getElementById('result-breakdown');
+  if (breakEl) {
+    breakEl.innerHTML = '<div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px;margin-top:12px;font-size:12px">' +
+      '<div style="font-weight:700;margin-bottom:8px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">Score Breakdown</div>' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>MCQs (70%)</span><span style="font-weight:700;color:var(--primary-light)">' + mcqScore70 + ' pts</span></div>' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Assignment (30%)</span><span style="font-weight:700;color:' + (hasAssignment ? 'var(--accent2)' : 'var(--text-secondary)') + '">' + (hasAssignment ? asgnScore30 + ' pts' : 'Not graded yet') + '</span></div>' +
+      '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px"><span style="font-weight:700">Final Score</span><span style="font-weight:800;color:var(--gold)">' + finalPct + '%</span></div>' +
+      '</div>';
+    breakEl.style.display = 'block';
+  }
+
+  var role = currentUser ? currentUser.role : 'student';
+  var ae   = document.getElementById('result-actions');
+  if (ae) {
+    if (role==='admin') {
+      ae.innerHTML = '<button class="btn-primary-custom flex-fill" onclick="exportMarksheet()"><i class="fas fa-download me-2"></i>Export Marksheet</button><button class="btn-secondary-custom" onclick="closeModal(\'quiz-result-modal\');showPage(\'quiz\')">Done</button>';
+    } else {
+      ae.innerHTML = '<button class="btn-primary-custom flex-fill" onclick="closeModal(\'quiz-result-modal\');showPage(\'results\')"><i class="fas fa-eye me-2"></i>View My Results</button><button class="btn-secondary-custom" onclick="closeModal(\'quiz-result-modal\');showPage(\'quiz\')">Done</button>';
+    }
+  }
+  attemptHistory.unshift({ subject:activeQuiz.subject, score:correct, total:total, pct:finalPct, mcqPct:mcqPct, asgnScore:asgnRaw, grade:grade, date:new Date().toLocaleDateString(), studentEmail: currentUser ? currentUser.email : '' });
+  saveData();
+  if (currentUser) {
+    var stu = STUDENTS.find(function(s) { return s.email===currentUser.email; });
+    if (stu) { stu.marks=finalPct; stu.grade=grade; stu.mcqPct=mcqPct; stu.asgnScore=asgnRaw; }
+  }
+  openModal('quiz-result-modal');
+  renderAttemptHistory(); renderProfileStats(); renderStudentDashStats();
+}
+
+function renderAttemptHistory() {
+  var list = document.getElementById('attempt-history'); if (!list) return;
+  // Each student sees only their own history
+  var myEmail = currentUser ? currentUser.email : '';
+  var myHistory = attemptHistory.filter(function(a){
+    return !a.studentEmail || a.studentEmail === myEmail;
+  });
+  if (!myHistory.length) { list.innerHTML='<div style="text-align:center;color:var(--text-secondary);font-size:13px;padding:20px">No attempts yet</div>'; return; }
+  list.innerHTML = myHistory.slice(0,5).map(function(a) {
+    var gc = a.grade==='A'?'grade-A':a.grade==='B'?'grade-B':'grade-C';
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">' +
+      '<div><div style="font-weight:600;font-size:13px">' + a.subject + '</div><div style="font-size:11px;color:var(--text-secondary)">' + a.date + '</div></div>' +
+      '<div style="display:flex;align-items:center;gap:10px"><span style="font-size:13px">' + a.score + '/' + a.total + ' (' + a.pct + '%)</span><div class="grade-circle ' + gc + '" style="width:28px;height:28px;font-size:12px">' + a.grade + '</div></div></div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// MANAGE ACCOUNTS
+// ═══════════════════════════════════════════════════════
+function renderManageUsers() {
+  if (!currentUser || currentUser.role!=='admin') return;
+  var tt = document.getElementById('teachers-list-table');
+  if (tt) {
+    tt.innerHTML = TEACHERS.length
+      ? TEACHERS.map(function(t) {
+          return '<tr><td><div style="display:flex;align-items:center;gap:8px">' +
+            '<div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">' + t.name[0].toUpperCase() + '</div>' +
+            '<span style="font-size:13px;font-weight:600">' + t.name + '</span></div></td>' +
+            '<td style="font-size:12px;color:var(--text-secondary)">' + t.email + '</td>' +
+            '<td><span class="badge-custom badge-success">' + t.status + '</span></td>' +
+            '<td><button class="btn-danger-custom" onclick="removeAccount(\'teacher\',' + t.id + ')"><i class="fas fa-trash"></i></button></td></tr>';
+        }).join('')
+      : '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-secondary)">No teachers yet.</td></tr>';
+    var tb = document.getElementById('teacher-count-badge'); if(tb) tb.textContent = TEACHERS.length;
+  }
+  var st = document.getElementById('students-list-table2');
+  if (st) {
+    st.innerHTML = STUDENTS.length
+      ? STUDENTS.map(function(s) {
+          return '<tr><td><div style="display:flex;align-items:center;gap:8px">' +
+            '<div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),#1fa880);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">' + s.name[0].toUpperCase() + '</div>' +
+            '<span style="font-size:13px;font-weight:600">' + s.name + '</span></div></td>' +
+            '<td style="font-size:12px;color:var(--text-secondary)">' + s.email + '</td>' +
+            '<td><span class="badge-custom badge-primary" style="font-size:10px">' + s.course + '</span></td>' +
+            '<td><button class="btn-danger-custom" onclick="removeAccount(\'student\',' + s.id + ')"><i class="fas fa-trash"></i></button></td></tr>';
+        }).join('')
+      : '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-secondary)">No students yet.</td></tr>';
+    var sb = document.getElementById('student-count-badge'); if(sb) sb.textContent = STUDENTS.length;
+  }
+}
+
+function toggleAccountFields() {
+  var role  = document.getElementById('new-acc-role').value;
+  var extra = document.getElementById('student-extra-fields');
+  if (extra) extra.style.display = (role==='student') ? 'block' : 'none';
+}
+
+function createAccount() {
+  if (!currentUser || currentUser.role!=='admin') { showToast('Only Admin can create accounts.','danger'); return; }
+  var role   = document.getElementById('new-acc-role').value;
+  var fname  = document.getElementById('new-fname').value.trim();
+  var lname  = document.getElementById('new-lname').value.trim();
+  var email  = document.getElementById('new-email').value.trim().toLowerCase();
+  var phone  = document.getElementById('new-phone').value.trim();
+  var pass   = document.getElementById('new-pass').value.trim();
+  if (!fname||!lname||!email||!pass) { showToast('Please fill all required fields.','danger'); return; }
+  if (DEMO_USERS[email]) { showToast('An account with this email already exists.','danger'); return; }
+  var fullName = fname + ' ' + lname;
+  if (role==='teacher') {
+    TEACHERS.push({ id:_teacherIdCounter++, name:fullName, email:email, phone:phone, status:'Active' });
+    DEMO_USERS[email] = { pass:pass, role:'teacher', name:fullName, avatar:fname[0].toUpperCase(), email:email };
+  } else {
+    var course = document.getElementById('new-course').value;
+    var fee    = parseInt(document.getElementById('new-fee').value) || 2500;
+    STUDENTS.push({ id:_studentIdCounter++, name:fullName, email:email, phone:phone, course:course, fee:fee, feeStatus:'Unpaid', grade:'—', marks:0 });
+    DEMO_USERS[email] = { pass:pass, role:'student', name:fullName, avatar:fname[0].toUpperCase(), email:email };
+  }
+  closeModal('create-account-modal');
+  ['new-fname','new-lname','new-email','new-phone','new-pass'].forEach(function(id) { document.getElementById(id).value=''; });
+  renderManageUsers(); renderStudentsTable(); renderFeesTable(); renderDashboardStats();
+  saveData();
+  showToast(role.charAt(0).toUpperCase()+role.slice(1) + ' created! Login: ' + email + ' / ' + pass,'success');
+}
+
+function removeAccount(type, id) {
+  id = parseInt(id);
+  _customConfirm('Remove Account', 'This will permanently remove the account and login access.', function() {
+    if (type==='teacher') {
+      var t = TEACHERS.find(function(x){return x.id===id;}); if(t&&DEMO_USERS[t.email]) delete DEMO_USERS[t.email];
+      TEACHERS = TEACHERS.filter(function(x){return x.id!==id;});
+    }
+    if (type==='student') {
+      var s = STUDENTS.find(function(x){return x.id===id;}); if(s&&DEMO_USERS[s.email]) delete DEMO_USERS[s.email];
+      STUDENTS = STUDENTS.filter(function(x){return x.id!==id;});
+    }
+    renderManageUsers(); renderStudentsTable(); renderFeesTable(); renderDashboardStats();
+    saveData();
+    showToast('Account removed.','info');
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════════════
+function saveProfile() {
+  if (!currentUser) return;
+  var fname = document.getElementById('p-fname').value.trim();
+  var lname = document.getElementById('p-lname').value.trim();
+  if (!fname) { showToast('Name cannot be empty.','danger'); return; }
+  var fullName = fname + (lname ? ' '+lname : '');
+  currentUser.name = fullName; currentUser.avatar = fname[0].toUpperCase();
+  document.getElementById('sb-name').textContent = fullName;
+  document.getElementById('sb-avatar').textContent = currentUser.avatar;
+  document.getElementById('topbar-avatar').textContent = currentUser.avatar;
+  document.getElementById('profile-name').textContent = fullName;
+  document.getElementById('profile-avatar-large').textContent = currentUser.avatar;
+  if (currentUser.role==='student') { var stu=STUDENTS.find(function(s){return s.email===currentUser.email;}); if(stu) stu.name=fullName; var el=document.getElementById('student-name-dash'); if(el) el.textContent=fullName; }
+  if (currentUser.role==='teacher') { var tch=TEACHERS.find(function(t){return t.email===currentUser.email;}); if(tch) tch.name=fullName; }
+  renderProfileStats(); saveData(); showToast('Profile saved!','success');
+}
+
+function resetAllData() {
+  _customConfirm('Reset All Data', 'This will permanently delete ALL students, teachers, quizzes and records. Cannot be undone!', function() {
+    clearData();
+    saveData();
+    renderStudentsTable(); renderRecentStudents(); renderFeesTable();
+    renderDashboardStats(); renderManageUsers(); renderProfileStats();
+    showToast('All data has been reset.', 'info');
+  });
+}
+
+function renderProfileStats() {
+  var row = document.getElementById('profile-stats-row'); if (!row || !currentUser) return;
+  var role = currentUser.role; var stats = [];
+  if (role==='admin') {
+    var cs = {}; STUDENTS.forEach(function(s){cs[s.course]=true;});
+    stats = [{val:STUDENTS.length,label:'Students'},{val:TEACHERS.length,label:'Teachers'},{val:Object.keys(cs).length,label:'Courses'}];
+  } else if (role==='teacher') {
+    var wq = Object.keys(quizQuestions).filter(function(s){return (quizQuestions[s]||[]).length>0;});
+    var tq = 0; Object.keys(quizQuestions).forEach(function(s){tq+=(quizQuestions[s]||[]).length;});
+    stats = [{val:STUDENTS.length,label:'Students'},{val:wq.length,label:'Quiz Sets'},{val:tq,label:'Questions'}];
+  } else {
+    var myEmail2 = currentUser.email;
+    var myHist   = attemptHistory.filter(function(a){ return !a.studentEmail || a.studentEmail === myEmail2; });
+    var taken = myHist.length;
+    var best  = taken ? myHist.reduce(function(b,a){return a.pct>b.pct?a:b;}) : null;
+    var stu   = STUDENTS.find(function(s){return s.email===currentUser.email;})||{};
+    stats = [{val:taken,label:'Quizzes Taken'},{val:best?best.grade:'—',label:'Best Grade'},{val:stu.feeStatus||'—',label:'Fee Status'}];
+  }
+  row.innerHTML = stats.map(function(s) {
+    return '<div style="text-align:center;flex:1"><div style="font-weight:700;font-family:Syne,sans-serif;font-size:18px">' + s.val + '</div><div style="font-size:11px;color:var(--text-secondary)">' + s.label + '</div></div>';
+  }).join('');
+  // Show reset data button only for admin
+  var rb = document.getElementById('reset-data-btn');
+  if (rb) rb.style.display = (role === 'admin') ? '' : 'none';
+}
+
+// ═══════════════════════════════════════════════════════
+// STUDENT DASHBOARD
+// ═══════════════════════════════════════════════════════
+function renderStudentDashStats() {
+  if (!currentUser || currentUser.role!=='student') return;
+  var stu  = STUDENTS.find(function(s){return s.email===currentUser.email;})||{};
+  var myEmail = currentUser.email;
+  var myHistory = attemptHistory.filter(function(a){ return !a.studentEmail || a.studentEmail === myEmail; });
+  var best = myHistory.length ? myHistory.reduce(function(b,a){return a.pct>b.pct?a:b;}) : null;
+  var ge = document.getElementById('student-avg-grade'); if(ge) ge.textContent = best ? best.grade : (stu.grade||'—');
+  var fe = document.getElementById('student-fee-status'); if(fe) fe.textContent = stu.feeStatus||'—';
+  var ce = document.getElementById('student-course-count'); if(ce) ce.textContent = stu.course ? 1 : 0;
+}
+
+function renderStudentCourses() {
+  var container = document.getElementById('student-courses'); if (!container || !currentUser) return;
+  var iconMap  = {'MS Word':'fas fa-file-word','MS Excel':'fas fa-file-excel','PowerPoint':'fas fa-file-powerpoint','Full Office Suite':'fas fa-briefcase'};
+  var colorMap = {'MS Word':'#6C63FF','MS Excel':'#43D9AD','PowerPoint':'#FF6584','Full Office Suite':'#FFD166'};
+  var stu = STUDENTS.find(function(s){return s.email===currentUser.email;})||{};
+  var myEmail = currentUser.email;
+  var myHistory = attemptHistory.filter(function(a){ return !a.studentEmail || a.studentEmail === myEmail; });
+  var seen = {}; if(stu.course) seen[stu.course]=true;
+  myHistory.forEach(function(a){ seen[a.subject]=true; });
+  var courses = Object.keys(seen);
+  if (!courses.length) { container.innerHTML='<div class="col-12" style="text-align:center;padding:30px;color:var(--text-secondary)">No courses enrolled yet.</div>'; return; }
+  container.innerHTML = courses.map(function(name) {
+    var done  = myHistory.find(function(a){return a.subject===name;});
+    var pct   = done ? done.pct : 0;
+    var icon  = iconMap[name]  || 'fas fa-book';
+    var color = colorMap[name] || '#6C63FF';
+    return '<div class="col-md-6 col-lg-4"><div class="card-custom" style="text-align:center;padding:20px">' +
+      '<div style="font-size:28px;margin-bottom:10px;color:' + color + '"><i class="' + icon + '"></i></div>' +
+      '<div style="font-weight:700;font-size:15px;margin-bottom:4px">' + name + '</div>' +
+      '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">' + (pct?pct+'% — Quiz Complete':'Not attempted yet') + '</div>' +
+      '<div class="progress-bar-custom"><div class="progress-fill" style="width:' + pct + '%;background:' + color + '"></div></div>' +
+      '</div></div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// ANALYTICS
+// ═══════════════════════════════════════════════════════
+function renderAnalytics() {
+  var total = STUDENTS.length;
+  var passed = STUDENTS.filter(function(s){return s.marks>=60;}).length;
+  var paidC  = STUDENTS.filter(function(s){return s.feeStatus==='Paid';}).length;
+  var aGrade = STUDENTS.filter(function(s){return s.grade==='A';}).length;
+  var passRate = total ? Math.round((passed/total)*100) : 0;
+  var feeRate  = total ? Math.round((paidC/total)*100)  : 0;
+  var aRate    = total ? Math.round((aGrade/total)*100)  : 0;
+  var e1=document.getElementById('ana-pass-rate'); if(e1) e1.textContent=passRate+'%';
+  var e2=document.getElementById('ana-fee-rate');  if(e2) e2.textContent=feeRate+'%';
+  var e3=document.getElementById('ana-a-grade');   if(e3) e3.textContent=aRate+'%';
+  var e4=document.getElementById('ana-total-stu'); if(e4) e4.textContent=total;
+}
+
+function renderSubjectChart() {
+  var container = document.getElementById('subject-chart'); if (!container) return;
+  var subjs = Object.keys(quizQuestions);
+  if (!subjs.length) { container.innerHTML='<div style="color:var(--text-secondary);text-align:center;padding:30px">No quiz data yet.</div>'; return; }
+  container.innerHTML = '';
+  subjs.forEach(function(s) {
+    var qs = quizQuestions[s]||[];
+    var score = qs.length ? 75 + Math.round(Math.random()*20) : 0;
+    var colors = {'MS Word':'var(--primary)','MS Excel':'var(--accent2)','PowerPoint':'var(--gold)'};
+    var c = colors[s] || 'var(--primary)';
+    container.innerHTML += '<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>' + s + '</span><span style="color:' + c + '">' + qs.length + ' questions</span></div><div class="progress-bar-custom"><div class="progress-fill" style="width:' + Math.min(100,qs.length*10) + '%;background:' + c + '"></div></div></div>';
+  });
+  var fc = document.getElementById('fees-chart'); if (!fc) return;
+  var total = STUDENTS.length;
+  var paid  = STUDENTS.filter(function(s){return s.feeStatus==='Paid';}).length;
+  var pct   = total ? Math.round((paid/total)*100) : 0;
+  fc.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Paid</span><span style="color:var(--accent2)">' + paid + ' students</span></div><div class="progress-bar-custom"><div class="progress-fill" style="width:' + pct + '%;background:var(--accent2)"></div></div></div>' +
+    '<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Pending</span><span style="color:var(--accent)">' + (total-paid) + ' students</span></div><div class="progress-bar-custom"><div class="progress-fill" style="width:' + (100-pct) + '%;background:var(--accent)"></div></div></div>' +
+    '</div>';
+}
+
+function renderEnrollmentChart() {
+  var container = document.getElementById('enrollment-chart'); if (!container) return;
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var data = [12,15,18,14,22,28,25,30,27,32,35,38];
+  var max  = Math.max.apply(null, data);
+  container.innerHTML = '<div style="display:flex;align-items:flex-end;gap:6px;height:160px;padding:8px 0">' +
+    data.map(function(v,i) {
+      var h = Math.round((v/max)*120);
+      return '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">' +
+        '<div style="font-size:10px;color:var(--text-secondary)">' + v + '</div>' +
+        '<div style="width:28px;height:' + h + 'px;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0"></div>' +
+        '<div style="font-size:9px;color:var(--text-secondary)">' + months[i] + '</div></div>';
+    }).join('') + '</div>';
+}
+
+// ═══════════════════════════════════════════════════════
+// WHATSAPP & UTILS
+// ═══════════════════════════════════════════════════════
+function openWhatsApp(msg) { window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank'); }
+function askTeacher()      { openWhatsApp('Hello! I am ' + (currentUser?currentUser.name:'Student') + ' and I need help with my studies.'); }
+
+
+var _confirmCallback = null;
+function _customConfirm(title, msg, callback) {
+  _confirmCallback = callback;
+  var t = document.getElementById('confirm-title');
+  var m = document.getElementById('confirm-msg');
+  if(t) t.textContent = title;
+  if(m) m.textContent = msg;
+  openModal('confirm-modal');
+}
+function _confirmYes() {
+  closeModal('confirm-modal');
+  if (_confirmCallback) { _confirmCallback(); _confirmCallback = null; }
+}
+// ═══════════════════════════════════════════════════════
+// ASSIGNMENTS
+// ═══════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════
+// ASSIGNMENTS
+// assignments[]  → { id, className, title, desc, dueDate, maxMarks, createdBy, createdAt }
+// assignmentSubmissions[] → { id, assignmentId, taskLabel, studentEmail, studentName,
+//                             fileName, fileData, fileType, submittedAt, marks, feedback }
+// ═══════════════════════════════════════════════════════
+
+function openCreateAssignmentModal() {
+  // populate class from enrolled courses
+  var courses = ['MS Word','MS Excel','PowerPoint','Full Office Suite'];
+  STUDENTS.forEach(function(s){ if(s.course && courses.indexOf(s.course)===-1) courses.push(s.course); });
+  var sel = document.getElementById('asgn-class');
+  if(sel){
+    sel.innerHTML = '<option value="">-- Select Class --</option>' +
+      courses.map(function(c){ return '<option>'+escHtml(c)+'</option>'; }).join('');
+  }
+  ['asgn-title','asgn-desc'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  var du=document.getElementById('asgn-due'); if(du) du.value='';
+  var mm=document.getElementById('asgn-maxmarks'); if(mm) mm.value='30';
+  openModal('create-assignment-modal');
+}
+
+function createAssignment() {
+  var cls     =(document.getElementById('asgn-class').value||'').trim();
+  var title   =(document.getElementById('asgn-title').value||'').trim();
+  var desc    =(document.getElementById('asgn-desc').value||'').trim();
+  var dueDate = document.getElementById('asgn-due').value;
+  var maxMarks= parseInt(document.getElementById('asgn-maxmarks').value)||30;
+  if(!cls)    { showToast('Please select a class.','danger'); return; }
+  if(!title)  { showToast('Please enter assignment title.','danger'); return; }
+  if(!dueDate){ showToast('Please select a due date.','danger'); return; }
+  assignments.push({
+    id:_assignmentIdCounter++, className:cls, title:title, desc:desc,
+    dueDate:dueDate, maxMarks:maxMarks,
+    createdBy:currentUser.name, createdAt:new Date().toLocaleDateString()
+  });
+  saveData();
+  closeModal('create-assignment-modal');
+  renderAssignmentsPage();
+  showToast('Assignment published for '+cls+'!','success');
+}
+
+function deleteAssignment(id) {
+  _customConfirm('Delete Assignment','This will remove the assignment and all submissions.',function(){
+    assignments=assignments.filter(function(a){return a.id!==id;});
+    assignmentSubmissions=assignmentSubmissions.filter(function(s){return s.assignmentId!==id;});
+    saveData(); renderAssignmentsPage();
+    showToast('Assignment deleted.','info');
+  });
+}
+
+/* ── RENDER PAGE ── */
+function renderAssignmentsPage() {
+  var role=currentUser?currentUser.role:'admin';
+  var isStudent=role==='student';
+  var titleEl=document.getElementById('assignments-page-title');
+  var subEl  =document.getElementById('assignments-page-sub');
+  var btn    =document.getElementById('create-assignment-btn');
+  if(titleEl) titleEl.textContent=isStudent?'My Assignments':'Assignments';
+  if(subEl)   subEl.textContent  =isStudent?'Submit your work for each assignment':'Manage class assignments';
+  if(btn){ btn.style.display=isStudent?'none':''; btn.onclick=function(){ openCreateAssignmentModal(); }; }
+  var container=document.getElementById('assignments-content'); if(!container) return;
+  if(!assignments.length){
+    container.innerHTML='<div style="text-align:center;padding:80px;color:var(--text-secondary)">'+
+      '<i class="fas fa-file-alt" style="font-size:48px;opacity:0.2;display:block;margin-bottom:16px"></i>'+
+      '<div style="font-size:16px;font-weight:600;margin-bottom:8px">No Assignments Yet</div>'+
+      '<div style="font-size:13px">'+(isStudent?'No assignments posted yet.':'Click "Create Assignment" to get started.')+'</div></div>';
+    return;
+  }
+  isStudent ? renderStudentAssignments(container) : renderAdminAssignments(container);
+}
+
+/* ── ADMIN: grouped by class ── */
+function renderAdminAssignments(container) {
+  var byClass={};
+  assignments.forEach(function(a){
+    var cls=a.className||'General';
+    if(!byClass[cls]) byClass[cls]=[];
+    byClass[cls].push(a);
+  });
+
+  var html='';
+  Object.keys(byClass).forEach(function(cls){
+    var clsAsgns=byClass[cls];
+    var clsStudents=STUDENTS.filter(function(s){return s.course===cls;});
+    html+='<div style="margin-bottom:36px">';
+    /* class header */
+    html+=
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:12px 18px;background:var(--bg-card2);border-radius:12px;border:1px solid var(--border)">'+
+      '<div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px">📚</div>'+
+      '<div>'+
+        '<div style="font-weight:700;font-size:15px">'+escHtml(cls)+'</div>'+
+        '<div style="font-size:12px;color:var(--text-secondary)">'+clsStudents.length+' student'+(clsStudents.length!==1?'s':'')+' &nbsp;·&nbsp; '+clsAsgns.length+' assignment'+(clsAsgns.length!==1?'s':'')+'</div>'+
+      '</div></div>';
+    html+='<div class="row g-3">';
+    clsAsgns.slice().reverse().forEach(function(asgn){
+      var overdue=new Date(asgn.dueDate)<new Date();
+      var allSubs=assignmentSubmissions.filter(function(s){return s.assignmentId===asgn.id;});
+      var gradedCnt=allSubs.filter(function(s){return s.marks!==null&&s.marks!==undefined;}).length;
+      var uniqStudents=[];
+      allSubs.forEach(function(s){if(uniqStudents.indexOf(s.studentEmail)===-1) uniqStudents.push(s.studentEmail);});
+      var notSubCnt=Math.max(0,clsStudents.length-uniqStudents.length);
+
+      html+='<div class="col-xl-4 col-md-6"><div class="card-custom" style="height:100%">'+
+        '<div class="card-header-custom">'+
+          '<div style="flex:1;min-width:0">'+
+            '<div class="card-title-custom" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escHtml(asgn.title)+'</div>'+
+            '<div style="font-size:11px;color:var(--text-secondary);margin-top:2px">Due: '+asgn.dueDate+(overdue?' <span style="color:var(--accent)">(Overdue)</span>':'')+' &nbsp;·&nbsp; Max: '+asgn.maxMarks+' marks</div>'+
+          '</div>'+
+          '<span class="badge-custom badge-primary" style="font-size:10px;margin-left:8px;white-space:nowrap">'+allSubs.length+' files</span>'+
+        '</div>'+
+        '<div class="card-body-custom">';
+
+      if(asgn.desc) html+='<div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.5">'+escHtml(asgn.desc)+'</div>';
+
+      /* student submission previews */
+      if(allSubs.length){
+        /* group by student and show last submission */
+        var byStudent={};
+        allSubs.forEach(function(s){
+          if(!byStudent[s.studentEmail]) byStudent[s.studentEmail]=[];
+          byStudent[s.studentEmail].push(s);
+        });
+        html+='<div style="margin-bottom:12px">';
+        Object.keys(byStudent).slice(0,3).forEach(function(email){
+          var subs=byStudent[email];
+          var last=subs[subs.length-1];
+          var graded=last.marks!==null&&last.marks!==undefined;
+          html+='<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">'+
+            '<div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+last.studentName[0].toUpperCase()+'</div>'+
+            '<span style="font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(last.studentName)+'</span>'+
+            '<span style="font-size:11px;color:'+(graded?'var(--accent2)':'var(--text-secondary)')+';white-space:nowrap">'+(graded?last.marks+'/'+asgn.maxMarks:subs.length+' file'+(subs.length!==1?'s':''))+'</span>'+
+          '</div>';
+        });
+        if(Object.keys(byStudent).length>3) html+='<div style="font-size:11px;color:var(--text-secondary);padding:4px 0">+' + (Object.keys(byStudent).length-3)+' more</div>';
+        html+='</div>';
+      }
+
+      html+=
+        '<div style="display:flex;gap:8px;margin-bottom:10px">'+
+          '<div style="flex:1;background:rgba(67,217,173,0.08);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:800;color:var(--accent2)">'+allSubs.length+'</div><div style="font-size:10px;color:var(--text-secondary)">Files</div></div>'+
+          '<div style="flex:1;background:rgba(255,209,102,0.08);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:800;color:var(--gold)">'+gradedCnt+'</div><div style="font-size:10px;color:var(--text-secondary)">Graded</div></div>'+
+          '<div style="flex:1;background:rgba(255,101,132,0.08);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:800;color:var(--accent)">'+notSubCnt+'</div><div style="font-size:10px;color:var(--text-secondary)">Awaited</div></div>'+
+        '</div>'+
+        '<div style="display:flex;gap:8px">'+
+          '<button class="btn-primary-custom flex-fill" onclick="viewSubmissions('+asgn.id+')"><i class="fas fa-eye me-1"></i>View All Submissions</button>'+
+          '<button class="btn-danger-custom" onclick="deleteAssignment('+asgn.id+')"><i class="fas fa-trash"></i></button>'+
+        '</div>'+
+      '</div></div></div>';
+    });
+    html+='</div></div>';
+  });
+  container.innerHTML=html;
+}
+
+/* ── STUDENT VIEW ── */
+function renderStudentAssignments(container) {
+  var email=currentUser.email;
+  var stu=STUDENTS.find(function(s){return s.email===email;});
+  var myClass=stu?stu.course:'';
+  var myAsgns=assignments.filter(function(a){return !a.className||a.className===myClass;});
+
+  if(!myAsgns.length){
+    container.innerHTML='<div style="text-align:center;padding:80px;color:var(--text-secondary)">'+
+      '<i class="fas fa-file-alt" style="font-size:48px;opacity:0.2;display:block;margin-bottom:16px"></i>'+
+      '<div style="font-size:16px;font-weight:600;margin-bottom:8px">No Assignments Yet</div>'+
+      '<div style="font-size:13px">No assignments posted for <strong>'+escHtml(myClass||'your class')+'</strong>.</div></div>';
+    return;
+  }
+
+  var html='<div class="row g-3">';
+  myAsgns.slice().reverse().forEach(function(asgn){
+    var overdue=new Date(asgn.dueDate)<new Date();
+    var mySubs=assignmentSubmissions.filter(function(s){return s.assignmentId===asgn.id&&s.studentEmail===email;});
+    var anyGraded=mySubs.some(function(s){return s.marks!==null&&s.marks!==undefined;});
+    var sBadge=mySubs.length&&anyGraded?'Graded':mySubs.length?'Submitted':overdue?'Overdue':'Pending';
+    var sColor=mySubs.length&&anyGraded?'badge-success':mySubs.length?'badge-primary':overdue?'badge-danger':'badge-warning';
+
+    html+='<div class="col-xl-4 col-md-6"><div class="card-custom" style="height:100%">'+
+      '<div class="card-header-custom">'+
+        '<div style="flex:1;min-width:0">'+
+          '<div class="card-title-custom" style="font-size:14px">'+escHtml(asgn.title)+'</div>'+
+          '<div style="font-size:11px;color:var(--text-secondary);margin-top:2px">Due: '+asgn.dueDate+' &nbsp;·&nbsp; Max: '+asgn.maxMarks+' marks</div>'+
+        '</div>'+
+        '<span class="badge-custom '+sColor+'" style="font-size:10px;white-space:nowrap;margin-left:8px">'+sBadge+'</span>'+
+      '</div>'+
+      '<div class="card-body-custom">';
+
+    if(asgn.desc) html+='<div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;line-height:1.5">'+escHtml(asgn.desc)+'</div>';
+
+    /* previous submissions */
+    if(mySubs.length){
+      html+='<div style="margin-bottom:12px">';
+      mySubs.forEach(function(sub){
+        var graded=sub.marks!==null&&sub.marks!==undefined;
+        html+=
+          '<div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:6px">'+
+            '<div style="font-size:12px;font-weight:600;margin-bottom:4px;color:var(--primary-light)">'+escHtml(sub.taskLabel||sub.fileName)+'</div>'+
+            '<div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)">'+
+              '<i class="fas fa-file-alt" style="font-size:10px"></i>'+
+              '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(sub.fileName)+'</span>'+
+              '<span>'+sub.submittedAt+'</span>'+
+            '</div>'+
+            (graded?
+              '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">'+
+                '<span style="font-size:11px;color:var(--text-secondary)">Marks:</span>'+
+                '<span style="font-weight:800;font-size:14px;color:var(--accent2)">'+sub.marks+'/'+asgn.maxMarks+'</span>'+
+                (sub.feedback?'<span style="font-size:11px;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">💬 '+escHtml(sub.feedback)+'</span>':'')+
+              '</div>':'')+
+          '</div>';
+      });
+      html+='</div>';
+    }
+
+    /* submit button */
+    if(!overdue){
+      html+='<button class="btn-primary-custom w-100" onclick="openSubmitModal('+asgn.id+')">'+
+        '<i class="fas fa-upload me-2"></i>'+(mySubs.length?'Submit Another File':'Submit Assignment')+'</button>';
+    } else if(!mySubs.length){
+      html+='<div style="font-size:12px;color:var(--accent);text-align:center;padding:6px;background:rgba(255,101,132,0.06);border-radius:8px">⏰ Submission deadline passed</div>';
+    }
+
+    html+='</div></div></div>';
+  });
+  html+='</div>';
+  container.innerHTML=html;
+}
+
+/* ── STUDENT: open submit modal ── */
+function openSubmitModal(asgnId) {
+  var asgn=assignments.find(function(a){return a.id===asgnId;}); if(!asgn) return;
+  document.getElementById('submit-asgn-id').value=asgnId;
+  document.getElementById('submit-asgn-title').textContent=asgn.title;
+  document.getElementById('submit-asgn-desc').textContent=asgn.desc?asgn.desc:'Upload your work for this assignment';
+  var lbl=document.getElementById('submit-task-label'); if(lbl) lbl.value='';
+  clearFileSelection();
+  openModal('submit-assignment-modal');
+}
+
+function openTaskSubmitModal(asgnId){ openSubmitModal(asgnId); }
+
+var _selectedFileData=null, _selectedFileName='', _selectedFileType='';
+
+function handleFileSelect(input){
+  var file=input.files[0]; if(!file) return;
+  if(file.size>5*1024*1024){ showToast('File too large. Max 5MB.','danger'); input.value=''; return; }
+  var ext=file.name.split('.').pop().toLowerCase();
+  if(['pdf','doc','docx'].indexOf(ext)===-1){ showToast('Only PDF, DOC, DOCX allowed.','danger'); input.value=''; return; }
+  _selectedFileName=file.name; _selectedFileType=file.type||('application/'+ext);
+  var reader=new FileReader();
+  reader.onload=function(e){
+    _selectedFileData=e.target.result;
+    var prev=document.getElementById('file-preview');
+    if(prev){ prev.style.display='block';
+      var pn=document.getElementById('file-preview-name'); if(pn) pn.textContent=file.name;
+      var ps=document.getElementById('file-preview-size'); if(ps) ps.textContent=(file.size/1024).toFixed(1)+' KB';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearFileSelection(){
+  _selectedFileData=null; _selectedFileName=''; _selectedFileType='';
+  var inp=document.getElementById('asgn-file-input'); if(inp) inp.value='';
+  var prev=document.getElementById('file-preview'); if(prev) prev.style.display='none';
+}
+
+function submitTaskFile(){
+  var asgnId=parseInt(document.getElementById('submit-asgn-id').value);
+  var taskLabel=(document.getElementById('submit-task-label').value||'').trim();
+  if(!taskLabel){ showToast('Please give your submission a name.','danger'); return; }
+  if(!_selectedFileData){ showToast('Please select a file.','danger'); return; }
+  var asgn=assignments.find(function(a){return a.id===asgnId;}); if(!asgn) return;
+  assignmentSubmissions.push({
+    id:_submissionIdCounter++, assignmentId:asgnId,
+    taskLabel:taskLabel,
+    studentEmail:currentUser.email, studentName:currentUser.name,
+    fileName:_selectedFileName, fileData:_selectedFileData, fileType:_selectedFileType,
+    submittedAt:new Date().toLocaleDateString(), marks:null, feedback:''
+  });
+  saveData();
+  closeModal('submit-assignment-modal');
+  clearFileSelection();
+  renderAssignmentsPage();
+  showToast('Submitted: "'+taskLabel+'"!','success');
+}
+
+function submitAssignment(){ submitTaskFile(); }
+
+/* ── ADMIN: view all submissions ── */
+function viewSubmissions(asgnId){
+  var asgn=assignments.find(function(a){return a.id===asgnId;}); if(!asgn) return;
+  var clsStudents=STUDENTS.filter(function(s){return !asgn.className||s.course===asgn.className;});
+  var allSubs=assignmentSubmissions.filter(function(s){return s.assignmentId===asgnId;});
+  var titleEl=document.getElementById('vsm-title');
+  var subEl  =document.getElementById('vsm-sub');
+  var body   =document.getElementById('vsm-body');
+  if(titleEl) titleEl.textContent=asgn.title;
+  if(subEl)   subEl.textContent =escHtml(asgn.className||'All classes')+' · Due: '+asgn.dueDate+' · '+allSubs.length+' file'+(allSubs.length!==1?'s':'')+' received';
+
+  /* group by student */
+  var byStudent={};
+  allSubs.forEach(function(s){
+    if(!byStudent[s.studentEmail]) byStudent[s.studentEmail]={name:s.studentName,subs:[]};
+    byStudent[s.studentEmail].subs.push(s);
+  });
+
+  var html='';
+  /* submitted students */
+  Object.keys(byStudent).forEach(function(email){
+    var sd=byStudent[email];
+    html+=
+      '<div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px">'+
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+
+          '<div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">'+sd.name[0].toUpperCase()+'</div>'+
+          '<div style="font-weight:700;font-size:14px;flex:1">'+escHtml(sd.name)+'</div>'+
+          '<span class="badge-custom badge-primary" style="font-size:10px">'+sd.subs.length+' file'+(sd.subs.length!==1?'s':'')+'</span>'+
+        '</div>';
+    sd.subs.forEach(function(s){
+      var graded=s.marks!==null&&s.marks!==undefined;
+      html+=
+        '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;margin-bottom:6px">'+
+          '<div style="flex:1;min-width:0">'+
+            '<div style="font-size:12px;font-weight:600;color:var(--primary-light);margin-bottom:2px">'+escHtml(s.taskLabel||'-')+'</div>'+
+            '<div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+
+              '<i class="fas fa-file-alt me-1" style="color:var(--primary)"></i>'+escHtml(s.fileName)+' · '+s.submittedAt+
+            '</div>'+
+            (graded?'<div style="font-size:11px;color:var(--accent2);margin-top:2px"><i class="fas fa-check-circle me-1"></i>'+s.marks+'/'+asgn.maxMarks+(s.feedback?' · '+escHtml(s.feedback):'')+'</div>':'')+
+          '</div>'+
+          '<div style="display:flex;gap:5px;flex-shrink:0">'+
+            '<button class="btn-secondary-custom btn-sm-custom" onclick="downloadSubById('+s.id+')" style="font-size:11px;padding:4px 9px" title="Download"><i class="fas fa-download"></i></button>'+
+            '<button class="btn-primary-custom btn-sm-custom" onclick="openGradeModal('+s.id+','+asgnId+')" style="font-size:11px;padding:4px 9px"><i class="fas fa-star me-1"></i>'+(graded?'Edit':'Grade')+'</button>'+
+          '</div>'+
+        '</div>';
+    });
+    html+='</div>';
+  });
+
+  /* not submitted */
+  var submittedEmails=Object.keys(byStudent);
+  var notSub=clsStudents.filter(function(st){return submittedEmails.indexOf(st.email)===-1;});
+  if(notSub.length){
+    html+='<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-secondary);margin:14px 0 8px">Not Submitted ('+notSub.length+')</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">';
+    notSub.forEach(function(st){
+      html+='<span style="font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(255,101,132,0.08);border:1px solid rgba(255,101,132,0.2);color:var(--accent)">'+escHtml(st.name)+'</span>';
+    });
+    html+='</div>';
+  }
+
+  if(!html) html='<div style="text-align:center;padding:40px;color:var(--text-secondary)"><i class="fas fa-inbox" style="font-size:32px;opacity:0.3;display:block;margin-bottom:12px"></i>No submissions yet.</div>';
+  if(body) body.innerHTML=html;
+  openModal('view-submissions-modal');
+}
+
+function openGradeModal(subId,asgnId){
+  var s   =assignmentSubmissions.find(function(x){return x.id===subId;});
+  var asgn=assignments.find(function(a){return a.id===asgnId;});
+  if(!s||!asgn) return;
+  document.getElementById('grade-sub-id').value=subId;
+  document.getElementById('grade-sub-student-name').textContent=s.studentName+' — '+(s.taskLabel||asgn.title);
+  document.getElementById('grade-sub-filename').textContent=s.fileName;
+  document.getElementById('grade-maxmarks-label').textContent='(out of '+asgn.maxMarks+')';
+  document.getElementById('grade-marks').max=asgn.maxMarks;
+  document.getElementById('grade-marks').value=(s.marks!==null&&s.marks!==undefined)?s.marks:'';
+  document.getElementById('grade-feedback').value=s.feedback||'';
+  openModal('grade-submission-modal');
+}
+
+function saveGrade(){
+  var subId=parseInt(document.getElementById('grade-sub-id').value);
+  var mv   =document.getElementById('grade-marks').value;
+  var fb   =document.getElementById('grade-feedback').value.trim();
+  var s    =assignmentSubmissions.find(function(x){return x.id===subId;}); if(!s) return;
+  var asgn =assignments.find(function(a){return a.id===s.assignmentId;});
+  if(mv===''||isNaN(parseInt(mv))){ showToast('Please enter valid marks.','danger'); return; }
+  var marks=parseInt(mv);
+  if(marks<0||(asgn&&marks>asgn.maxMarks)){ showToast('Marks out of range.','danger'); return; }
+  s.marks=marks; s.feedback=fb;
+  var stu=STUDENTS.find(function(x){return x.email===s.studentEmail;});
+  if(stu){ stu.assignmentMarks=stu.assignmentMarks||{}; stu.assignmentMarks[s.id]=marks; }
+  saveData();
+  closeModal('grade-submission-modal');
+  viewSubmissions(s.assignmentId);
+  showToast('Grade saved!','success');
+}
+
+function downloadSubById(subId){
+  var s=assignmentSubmissions.find(function(x){return x.id===subId;});
+  if(!s||!s.fileData){ showToast('File not available.','danger'); return; }
+  var a=document.createElement('a'); a.href=s.fileData; a.download=s.fileName; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){a.remove();},500);
+}
+
+function downloadSubmission(){
+  downloadSubById(parseInt(document.getElementById('grade-sub-id').value));
+}
+
+function escHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getStudentAssignmentMarks(studentEmail){
+  var graded=assignmentSubmissions.filter(function(s){
+    return s.studentEmail===studentEmail&&s.marks!==null&&s.marks!==undefined;
+  });
+  if(!graded.length) return null;
+  var total=0;
+  graded.forEach(function(s){
+    var asgn=assignments.find(function(a){return a.id===s.assignmentId;});
+    total+=(s.marks/(asgn?asgn.maxMarks:30))*30;
+  });
+  return Math.round(total/graded.length);
+}
+
+function showToast(msg, type) {
+  type = type || 'info';
+  var colors = {success:'var(--accent2)',info:'var(--primary)',danger:'var(--accent)'};
+  var icons  = {success:'fas fa-check-circle',info:'fas fa-info-circle',danger:'fas fa-exclamation-circle'};
+  var toast  = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:28px;right:28px;background:var(--bg-card);border:1px solid ' + colors[type] + ';border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:13px;z-index:9999;color:var(--text-primary);max-width:400px;animation:fadeUp 0.3s ease;';
+  toast.innerHTML = '<i class="' + icons[type] + '" style="color:' + colors[type] + '"></i>' + msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.style.opacity='0'; toast.style.transition='opacity 0.3s'; setTimeout(function(){ if(toast.parentNode) toast.remove(); },300); }, 4000);
+}
+</script>
+
+</body>
+</html>
